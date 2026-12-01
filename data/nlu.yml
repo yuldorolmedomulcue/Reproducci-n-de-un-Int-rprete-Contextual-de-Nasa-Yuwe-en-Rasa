@@ -1,0 +1,323 @@
+version: "3.1"
+
+nlu:
+#Historia valores y principios
+- intent: frase_1_2_3
+  examples: |
+   - [kwe'sx uma kiwe îtxi](Territorio_Madre_Tierra) wãt fxies fxi'zen ûsthaw [nasa we'sxa](Autonomia_Territorial) Thê'sa thwê'jxinitx yahtxna, kwe'sx ksxa'wtxi peçxkaname [txanteywe'sxa](Memoria_Historica)
+   - [kwe'sx uma kiwe îtxi](Territorio_Madre_Tierra) wãt fxies fxi'zen ûsthaw
+   - [nasa we'sxa](Autonomia_Territorial) Thê'sa thwê'jxinitx yahtxna
+   - kwe'sx ksxa'wtxi peçxkaname [txanteywe'sxa](Memoria_Historica)
+   - [kwe'sx uma kiwe îtxi](Territorio_Madre_Tierra) wãt fxies fxi'zen ûsthaw [nasa we'sxa](Autonomia_Territorial) Thê'sa thwê'jxinitx yahtxna
+   - [nasa we'sxa](Autonomia_Territorial) Thê'sa thwê'jxinitx yahtxna, kwe'sx ksxa'wtxi peçxkaname [txanteywe'sxa](Memoria_Historica)
+   - [kwe'sx uma kiwe îtxi](Territorio_Madre_Tierra) wãt fxies fxi'zen ûsthaw, kwe'sx ksxa'wtxi peçxkaname [txanteywe'sxa](Memoria_Historica)
+   - [kwe'sx uma kiwe îtxi](Territorio_Madre_Tierra) ûsjwaja'as peesuk txãpaka jxuhkasay pêeykaja'ka
+   - [kwe'sx uma kiwe îtxi](Territorio_Madre_Tierra) ûsjwaja'as peesuk txãpaka
+   - [kwe'sx uma kiwe îtxi](Territorio_Madre_Tierra) jxuhkasay pêeykaja'ka
+   - [Nasa we'sxa](Autonomia_Territorial) kwe'sxthaw ûsyahtxa mjîi' uma kiwes txakwe subyame'
+   - [Nasa we'sxa](Autonomia_Territorial) mjîi' uma kiwes txakwe subyame'
+#12
+ 
+- intent: frase_36_31
+  examples: |
+     - [Kwe'sx uma kiwe meewãça](Territorio_Madre_Tierra), [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia) fxiy nasa ûsthaw txãwa îtxi ûsmeyuna'w
+     - [Kwe'sx uma kiwe meewãça](Territorio_Madre_Tierra), [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia)
+     - [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia) fxiy nasa ûsthaw txãwa îtxi ûsmeyuna'w
+     - [Kwe'sx uma kiwe meewãça](Territorio_Madre_Tierra)
+     - [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia) fxiy nasa ûsthaw txãwa îtxi ûsmeyuna'w
+     - [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomía) ksxabuçxa ûsnxi kwe'sx uma kiweyakx wãt fxi'zenxis pakwen 
+     - [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomía) ksxabuçxa ûsnxi
+     - [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomía) kwe'sx uma kiweyakx wãt fxi'zenxis pakwen 
+#8
+#historia gubernamental
+- intent: frase_4_5
+  examples: |
+    - [eka nasawe'sxa](Estados) paapeî' ji'pta' [nasa we'sx](Participacion_Comunitaria), kwe'sx nasatxis naa u'pta çxhab walasu kaanxi txãwe'sx eçfxi'nxi ûsteyu' tegunxa ãn kwe'sx uma kiwes subwasametewa
+    - [nasa we'sx](Participacion_Comunitaria) kwe'sx nasatxis naa u'pta çxhab walasu kaanxi txãwe'sx eçfxi'nxi ûsteyu' tegunxa ãn kwe'sx uma kiwes subwasametewa
+    - [eka nasawe'sxa](Estados) paapeî' ji'pta' kwe'sx nasatxis naa u'pta çxhab walasu kaanxi txãwe'sx eçfxi'nxi ûsteyu' tegunxa ãn kwe'sx uma kiwes subwasametewa
+    - [eka nasawe'sxa](Estados) [thêsa kiwe yuwe puiinxitxis](Derecho_Territorial)eskhe vxitna yuhta nasa we'sxitxis vxite nasatx dukna 
+    - [thêsa kiwe yuwe puiinxitxis](Derecho_Territorial) nasa we'sxitxis vxite nasatx dukna 
+    - [nasa we'sx](Participacion_Comunitaria) uma kiwes subwasametewa
+    - kwe'sx una [nasa we'sx](Participacion_Comunitaria) kwe'sx nasatxis naa u'pta çxhab walasu kaanxi
+    - [nasa we'sx](Participacion_Comunitaria), ûsteyu' tegunxa ãn kwe'sx uma kiwes subwasametewa
+    - tegunxa ãn kwe'sx uma kiwes subwasametewa [nasa we'sx](Participacion_Comunitaria) kaanxi txãwe'sx eçfxi'nxi ûsteyu' [thêsa kiwe yuwe puiinxitxis](Derecho_Territorial) vxitna yuhta nasa we'sxitxis vxite nasatx dukna 
+    - [nasa we'sx](Participacion_Comunitaria), kwe'sx nasatxis naa u'pta çxhab walasu kaanxi txãwe'sx eçfxi'nxi ûsteyu' tegunxa ãn kwe'sx uma kiwes subwasametewa [thêsa kiwe yuwe puiinxitxis](Derecho_Territorial) vxitna yuhta nasa we'sxitxis vxite nasatx dukna 
+
+#10
+#historia conflicto armado
+- intent: frase_6
+  examples: |
+    - eka we'sx nasa eç fxi'nxi nwe'weçme txã paka nasa' [çxhab walan u'jn ûsta](Desplazamiento) yuwe walatx tegmete
+    - nasa' [çxhab walan u'jn ûsta](Desplazamiento) yuwe
+    - nasa' [çxhab walan u'jn ûsta](Desplazamiento) yuwe walatx tegmete
+    - eka we'sx nasa eç fxi'nxi nwe'weçme txã paka nasa' [çxhab walan u'jn ûsta](Desplazamiento)
+    - fxi'nxi nwe'weçme txã paka nasa' [çxhab walan u'jn ûsta](Desplazamiento
+    - txã paka nasa' [çxhab walan u'jn ûsta](Desplazamiento) walatx tegmete 
+#6
+
+ #historia conflicto armado
+- intent: frase_50
+  examples: |
+    - [Çxhaçxçxhaçxha waki'jn u'jwena'w yuwe tuthtxis puuin](Resistencia_Unidad) ja'da pkhakheçxha uhn îtxi fxi'zewaja's
+    - [Çxhaçxçxhaçxha waki'jn u'jwena'w yuwe tuthtxis puuin](Resistencia_Unidad) uhn îtxi fxi'zewaja's
+    - [Çxhaçxçxhaçxha waki'jn u'jwena'w yuwe tuthtxis puuin](Resistencia_Unidad) ja'da pkhakheçxha
+#3
+- intent: frase_15
+  examples: |
+    - [çxhãçxha yujun ûsnxi](Resistencia_Pacifica) nasawe'sx pkhakhe walata', pkhakheçxha mjîi walata', pkhakheçxha ûs yakxnxita' txãwyuçxhata'w kçxhãçxhaja kwe'sx fxi'zewaja's nwe'we.
+    - [çxhãçxha yujun ûsnxi](Resistencia_Pacifica) nasawe'sx pkhakhe walata'.
+    - [çxhãçxha yujun ûsnxi](Resistencia_Pacifica) , pkhakheçxha mjîi walata', pkhakheçxha ûs yakxnxita' txãwyuçxhata'w kçxhãçxhaja kwe'sx fxi'zewaja's nwe'we.
+    - [çxhãçxha yujun ûsnxi](Resistencia_Pacifica) , pkhakheçxha ûs yakxnxita' txãwyuçxhata'w kçxhãçxhaja kwe'sx fxi'zewaja's nwe'we.
+    - [çxhãçxha yujun ûsnxi](Resistencia_Pacifica) , pkhakheçxha mjîi walata', pkhakheçxha ûs yakxnxita' txãwyuçxhata'w kçxhãçxhaja kwe'sx fxi'zewaja's nwe'we.
+    - [çxhãçxha yujun ûsnxi](Resistencia_Pacifica) kwe'sx fxi'zewaja's nwe'we.
+
+ #historia conflicto armado
+ #AGREGAR FRASE 9
+- intent: frase_43_44 
+  examples: |
+    - [Çaam atuwe'sxa](Conflicto_Armado) meh akasa dwihtxi [txãntey dxi'j kikxnxitxis kaasxigun](Memoria_Historica) naa Caucate
+    - [Çaam atuwe'sxa](Conflicto_Armado) meh akasa dwihtxi
+    - [Çaam atuwe'sxa](Conflicto_Armado) meh kpa' walasa dwihtxi nasa we'sxtxi.
+    - meh akasa dwihtxi [txãntey dxi'j kikxnxitxis kaasxigun](Memoria_Historica) naa Caucate
+    - [Çaam atuwe'sxa](Conflicto_Armado) meh kpa' walasa dwihtxi nasa we'sxtxi [txãntey dxi'j kikxnxitxis kaasxigun](Memoria_Historica) naa Caucate
+  #5
+ #historia conclicto armado
+- intent: frase_42_46
+  examples: |
+    - [fxiy fxiy nasa we'sxa](Diversidad_Etnica_Cultural) ' teeçx na'wçxa [çxhaçxçxhaçxha yujun ûswa' yuuna](Resistencia_Pacifica)
+    - Kwe'sxwa pêeykathasuthaw maz nasa ûsnetkhaw naa kiwete [Fxiy fxiy nasa we'sxa](Diversidad_Etnica_Cultural) '
+    - [fxiy fxiy nasa we'sxa](Diversidad_Etnica_Cultural) '
+    - [çxhaçxçxhaçxha yujun ûswa' yuuna](Resistencia_Pacifica)
+    - [fxiy fxiy nasa we'sxa](Diversidad_Etnica_Cultural) ' teeçx na'wçxa [çxhaçxçxhaçxha yujun ûswa' yuuna](Resistencia_Pacifica) Kwe'sxwa pêeykathasuthaw maz nasa ûsnetkhaw naa kiwete [Fxiy fxiy nasa we'sxa](Diversidad_Etnica_Cultural) ' teeçx na'wçxa [çxhaçxçxhaçxha yujun ûswa' yuuna](Resistencia_Pacifica)
+    - teeçx na'wçxa [çxhaçxçxhaçxha yujun ûswa' yuuna](Resistencia_Pacifica) Kwe'sxwa pêeykathasuthaw maz nasa ûsnetkhaw naa kiwete [Fxiy fxiy nasa we'sxa](Diversidad_Etnica_Cultural) ' teeçx na'wçxa [çxhaçxçxhaçxha yujun ûswa' yuuna](Resistencia_Pacifica)
+#6
+#historia comunidad fortalecida
+- intent: frase_49
+  examples: |
+    - [Çxhaçxha yahtxte](Resistencia_Pacifica) ewsa vxan [u'jwena çxhaçxçxhaçxha](Caminos_Resistencia)
+    - [u'jwena çxhaçxçxhaçxha](Caminos_Resistencia)
+    - [Çxhaçxha yahtxte](Resistencia_Pacifica)
+  #3
+# --------------------------  NUEVAS INTENCIONES--------------------------
+
+# Historia conflicto Armado
+- intent: frase_33_34_35
+  examples: |
+    - [kwe'sx uma kiwes puiinxi](Recuperacion_Tierras_Resguardo) ' kçxhaçxhan ûsa ksxabuçxha çxhãçxha yujun ûswa'ja's, ekahnasa kiwes subna kuhte txãwey çaam atsatx.
+    - [kwe'sx uma kiwes puiinxi](Recuperacion_Tierras_Resguardo) ' kçxhaçxhan ûsa ksxabuçxha çxhãçxha yujun ûswa'ja's
+    - [kwe'sx uma kiwes puiinxi](Recuperacion_Tierras_Resguardo) ' ekahnasa kiwes subna kuhte txãwey çaam atsatx
+    - Naa Caucate [kiwe pa'ka meh puîn ûsthaw](Recuperacion_Tierras_Resguardo), txãpaka  nasawe'sxa ptxunxi ûsthaw
+    - [kiwe pa'ka meh puîn ûsthaw](Recuperacion_Tierras_Resguardo) txãpaka  nasawe'sxa ptxunxi ûsthaw
+    - Naa Caucate [kiwe pa'ka meh puîn ûsthaw](Recuperacion_Tierras_Resguardo)
+    - [kwe'sx uma kiwe puiinxi](Recuperacion_Tierras_Resguardo) ' meh thu'thesa yuçxa ûsa ekah we'sxyak
+    - [kwe'sx uma kiwe puiinxi](Recuperacion_Tierras_Resguardo) ' meh thu'thesa 
+    - [kwe'sx uma kiwe puiinxi](Recuperacion_Tierras_Resguardo) ' yuçxa ûsa ekah we'sxyak
+    - [kwe'sx uma kiwes puiinxi](Recuperacion_Tierras_Resguardo) ' kçxhaçxhan ûsa ksxabuçxha çxhãçxha yujun ûswa'ja's, ekahnasa kiwes subna kuhte txãwey çaam atsatx, Naa Caucate [kiwe pa'ka meh puîn ûsthaw](Recuperacion_Tierras_Resguardo), txãpaka  nasawe'sxa ptxunxi ûsthaw [kwe'sx uma kiwe puiinxi](Recuperacion_Tierras_Resguardo) ' meh thu'thesa yuçxa ûsa ekah we'sxyak
+    - [kwe'sx uma kiwes puiinxi](Recuperacion_Tierras_Resguardo) ' kçxhaçxhan ûsa ksxabuçxha çxhãçxha yujun ûswa'ja's, ekahnasa kiwes subna kuhte txãwey çaam atsatx, Naa Caucate [kiwe pa'ka meh puîn ûsthaw](Recuperacion_Tierras_Resguardo)
+    - Naa Caucate [kiwe pa'ka meh puîn ûsthaw](Recuperacion_Tierras_Resguardo), txãpaka  nasawe'sxa ptxunxi ûsthaw [kwe'sx uma kiwe puiinxi](Recuperacion_Tierras_Resguardo) ' meh thu'thesa yuçxa ûsa ekah we'sxyak
+#12
+- intent: frase_38_39
+  examples: |
+    - [kwe'sx uma kiwe puiinxi dxi'j](Recuperacion_Tierras_Resguardo), [neeyunxa  ûs yahtxna u'jwa'json](Memoria_Historica)
+    - [Kwe'sx uma kiwe pa'ka puuîn](Recuperacion_Tierras_Resguardo), [txãw yuçxha'wãt fxi'zena'w](Dignidad_Humana)
+    - [txãw yuçxha'wãt fxi'zena'w](Dignidad_Humana), [neeyunxa  ûs yahtxna u'jwa'json](Memoria_Historica)
+    - [kwe'sx uma kiwe puiinxi dxi'j](Recuperacion_Tierras_Resguardo), [neeyunxa  ûs yahtxna u'jwa'json](Memoria_Historica), [Kwe'sx uma kiwe pa'ka puuîn](Recuperacion_Tierras_Resguardo) [txãw yuçxha'wãt fxi'zena'w](Dignidad_Humana)
+    - [kwe'sx uma kiwe puiinxi dxi'j](Recuperacion_Tierras_Resguardo), [txãw yuçxha'wãt fxi'zena'w](Dignidad_Humana)
+    - [Kwe'sx uma kiwe pa'ka puuîn](Recuperacion_Tierras_Resguardo), [neeyunxa  ûs yahtxna u'jwa'json](Memoria_Historica)
+#6
+#Historia espiritualidad
+- intent: frase_41_48_30_18
+  examples: |
+    - [txanteywe'sxa](Memoria_Historica) dxi'ja' maaju'j txã dxi'te u'jwa
+    - [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) ' çxhaçxha' ûswaja's pu'çxii'kwe ptxunûstewa
+    - [txanteywe'sxa](Memoria_Historica) dxi'ja' maaju'j txã dxi'te u'jwa [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) ' çxhaçxha' ûswaja's pu'çxii'kwe ptxunûstewa
+    - Nasawe'sxa ju'jtewe'sx dxi'j wala umnxi jiphtha'w [txanteywe'sxa] (Memoria_Historica)kwe'sx îtxi  fxi'zewaja's nwe'wna vxite kwe'sx uma kiwes. 
+    - [txanteywe'sxa] (Memoria_Historica)kwe'sx îtxi  fxi'zewaja's nwe'wna vxite kwe'sx uma kiwes. 
+    - Nasawe'sxa ju'jtewe'sx dxi'j wala umnxi jiphtha'w [txanteywe'sxa] (Memoria_Historica) nwe'wna vxite kwe'sx uma kiwes. 
+    - [txanteywe'sxa] (Memoria_Historica) nwe'wna vxite kwe'sx uma kiwes. 
+    - [txanteywe'sxa](Memoria_Historica) dxi'ja' maaju'j [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) ' çxhaçxha' ûswaja's pu'çxii'kwe 
+    - [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) ' xhaçxha' ûswaja's pu'çxii'kwe
+    - [txanteywe'sxa](Memoria_Historica) dxi'ja' maaju'j txã dxi'te
+    - xi'ja' maaju'j txã dxi'te u'jwa [txanteywe'sxa](Memoria_Historica)
+    - ûswaja's pu'çxii'kwe ptxunûstewa [txanteywe'sxa](Memoria_Historica)
+    - [txanteywe'sxa](Memoria_Historica)  jiyun u'jnxi] txã'w jiyuçxa kwe'sxwa atpuçxna  u'jwena'w ew fxi'zewaja's pakwen
+    - [txanteywe'sxa](Memoria_Historica)  jiyun u'jnxi] txã'w jiyuçxa kwe'sxwa [txanteywe'sxa](Memoria_Historica) dxi'ja' maaju'j txã dxi'te u'jwa [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) ' ,çxhaçxha' ûswaja's pu'çxii'kwe ptxunûstewa
+    - [txanteywe'sxa](Memoria_Historica) atpuçxna  u'jwena'w ew fxi'zewaja's pakwen maaju'j txã dxi'te u'jwa [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) ' çxhaçxha' ûswaja's pu'çxii'kwe ptxunûstewa
+    - Ksxa'w we'sxa [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) çxhaçxha' ûswaja's pu'çxii'kwe ptxunûstewa, [txanteywe'sxa](Memoria_Historica) dxi'ja' maaju'j txã dxi'te u'jwa. Los procesos ancestrales memoriales han guiado nuestros pasos, [txanteywe'sxa] (Memoria_Histórica)  jiyun u'jnxi] txã'w jiyuçxa kwe'sxwa atpuçxna  u'jwena'w ew fxi'zewaja's pakwen.
+    - Ksxa'w we'sxa [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) çxhaçxha' ûswaja's pu'çxii'kwe ptxunûstewa, [txanteywe'sxa](Memoria_Historica) dxi'ja' maaju'j txã dxi'te u'jwa. Los procesos ancestrales memoriales han guiado nuestros pasos, Nasawe'sxa ju'jtewe'sx dxi'j wala umnxi jiphtha'w [txanteywe'sxa] (Memoria_Historica)kwe'sx îtxi  fxi'zewaja's nwe'wna vxite kwe'sx uma kiwes. 
+
+#11
+- intent: frase_37_40_45_19
+  examples: |
+    - [kwe'sx uma kiwe](Defensa_Territorio) meh pdxi'jpun ûsa çaam atsayak
+    - [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia) pabawêjê'tx nawa ãjamenxa'
+    - [ukawe'sxa](Autoridad_Propia) ' meh ptxunx Yun ûsta maîtxis ikhna
+    - [kwe'sx uma kiwe](Defensa_Territorio) meh pdxi'jpun ûsa çaam atsayak [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia) pabawêjê'tx nawa ãjamenxa' [ukawe'sxa](Autoridad_Propia) ' meh ptxunx Yun ûsta maîtxis ikhna
+    - pabawêjê'tx nawa ãjamenxa' [ukawe'sxa](Autoridad_Propia) ' meh ptxunx Yun ûsta maîtxis
+    - meh pdxi'jpun ûsa çaam atsayak [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia) pabawêjê'tx nawa
+    - ikhna [kwe'sx uma kiwe](Defensa_Territorio)
+    - [kwe'sx uma kiwe](Defensa_Territorio) meh pdxi'jpun
+    - [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia) pabawêjê'tx
+    - [ukawe'sxa](Autoridad_Propia) ' meh ptxunx Yun ûsta.
+    - Kwe'sx çxhãçxha puiinxi' nwe'wnxi ûsa kwe'sx [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia), [txanteywe'sxa](Memoria_Historica) txãw fxi'jnxi ûsa ekah eç nehwe'sxte. 
+    - Kwe'sx çxhãçxha puiinxi' nwe'wnxi ûsa kwe'sx [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia), [txanteywe'sxa](Memoria_Historica) txãw fxi'jnxi ûsa ekah eç nehwe'sxte
+    - [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia), [txanteywe'sxa](Memoria_Historica) txãw fxi'jnxi ûsa ekah eç nehwe'sxte. 
+    - Kwe'sx çxhãçxha puiinxi' nwe'wnxi ûsa kwe'sx [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Cultura_Autonomia), [txanteywe'sxa](Memoria_Historica) txãw fxi'jnxi ûsa ekah eç nehwe'sxte, [kwe'sx uma kiwe](Defensa_Territorio) meh pdxi'jpun ûsa çaam atsayak [kwe'sx uma kiwe](Defensa_Territorio) meh pdxi'jpun ûsa çaam atsayak 
+    - nwe'wnxi ûsa kwe'sx [nasawe'sx fxi'zeçxa çxhãçxha ûsnxi](Culturaia), [txanteywe'sxa](Memoria_Historica) txãw fxi'jnxi ûsa ekah eç nehwe'sxte, [kwe'sx uma kiwe](Defensa_Territorio) meh pdxi'jpun ûsa çaam atsayak [kwe'sx uma kiwe](Defensa_Territorio) meh pdxi'jpun ûsa çaam atsayak 
+
+#10
+- intent: frase_47  
+  examples: |
+    - [kwe'sx fxi'zenxis kçxhaçxhan](Gobierno_Propio) txã dxi'jyuuna wãt [fxi'zenxis uywaja](Convivencia_Armonica) '
+    - [kwe'sx fxi'zenxis kçxhaçxhan](Gobierno_Propio) txã dxi'jyuuna
+    - [fxi'zenxis uywaja](Convivencia_Armonica) '
+    - [fxi'zenxis uywaja](Convivencia_Armonica) '
+    - [kwe'sx fxi'zenxis kçxhaçxhan](Gobierno_Propio) txã dxi'jyuuna
+#5
+- intent: frase_32  
+  examples: |
+    - kçxhaçxhan ûs yahkxçxa thwêjin u'jçxa kwe'sx [nasa wala pkhakheçxa ûs yahkxnxisa](Cabildo_Abierto) ukawe'sxtxis u'jwena'w kihçxa dxi'j pakwena'w çxhãçxçxhãçxha ksxabuçxa puutxwe'wna ûsuna'w. 
+    - kçxhaçxhan u'jçxa kwe'sx [nasa wala pkhakheçxa ûs yahkxnxisa](Cabildo_Abierto) ukawe'sxtxis u'jwena'w kihçxa dxi'j pakwena'w 
+    - kwe'sx [nasa wala pkhakheçxa ûs yahkxnxisa](Cabildo_Abierto) pakwena'w çxhãçxçxhãçxha ksxabuçxa puutxwe'wna ûsuna'w. 
+    - [nasa wala pkhakheçxa ûs yahkxnxisa](Cabildo_Abierto) ukawe'sxtxis
+    - [nasa wala pkhakheçxa ûs yahkxnxisa](Cabildo_Abierto) ukawe'sxtxis u'jwena'w kihçxa dxi'j pakwena'w çxhãçxçxhãçxha ksxabuçxa puutxwe'wna ûsuna'w.
+#5
+- intent: frase_14
+  examples: |
+    - Fxiy fxiy [nasa we'sxa](Autonomia_Territorial) çxhãçxha yujun ûsnxis ekah nasa kwe'sx uma kiwes meh ptxun yu'jta vxuu beha's pakwen.
+    - Fxiy fxiy [nasa we'sxa](Autonomia_Territorial) çxhãçxha yujun ûsnxis
+    - Fxiy fxiy [nasa we'sxa](Autonomia_Territorial) ekah nasa kwe'sx uma kiwes meh ptxun yu'jta vxuu beha's pakwen.
+    - Fxiy fxiy [nasa we'sxa](Autonomia_Territorial) ûsnxis ekah nasa kwe'sx uma kiwes meh ptxun yu'jta vxuu
+
+- intent: frase_27_28
+  examples: |
+    - [wãt fxi'zewaja's pakwen u'jnxi](Plan_Vida) nasawe'sx ûsnxisu ukawe'sxtxi umna u'jjwe kwe'sx fxi'zenxis [ukawe'sx yu'çenxi yuwe](Justicia_Propia) thegçxa kihçxa ju'jthewe'sx neewe'wnxis txthey nxuuçxa bakaçxteba Wãt nesyuna'w.
+    - [wãt fxi'zewaja's pakwen u'jnxi](Plan_Vida) fxiy fxiy ku'ta  ji'pha [nasawe'sx pkhakheçxa umna u'jnxi](Tejido_Social) na'w txhudenxi ûsa [kwe'sx ukawe'sx mjînxi](Gobierno_Propio) pu'yaksawe'sx, [wãt wãt fxi'zenxi,  piyayuwe, yu'çenxi](Salud_Educacion_Justicia)
+    - [Wãt fxi'zewaja's pakwen u'jnxi](Plan_Vida) nasawe'sx ûsnxisu ukawe'sxtxi umna u'jjwe kwe'sx fxi'zenxis.
+    - [ukawe'sx yu'çenxi yuwe](Justicia_Propia) thegçxa kihçxa ju'jthewe'sx neewe'wnxis txthey nxuuçxa bakaçxteba Wãt nesyuna'w.
+    - [Wãt fxi'zewaja's pakwen u'jnxi](Plan_Vida) fxiy fxiy ku'ta  ji'pha.
+    - [nasawe'sx pkhakheçxa umna u'jnxi](Tejido_Social) na'w txhudenxi ûsa
+    - [kwe'sx ukawe'sx mjînxi](Gobierno_Propio) pu'yaksawe'sx, [wãt wãt fxi'zenxi,  piyayuwe, yu'çenxi](Salud_Educacion_Justicia).
+    - na'w txhudenxi ûsa [kwe'sx ukawe'sx mjînxi](Gobierno_Propio) pu'yaksawe'sx, [wãt wãt fxi'zenxi,  piyayuwe, yu'çenxi](Salud_Educacion_Justicia)
+    - [Wãt fxi'zewaja's pakwen u'jnxi](Plan_Vida) nasawe'sx ûsnxisu ukawe'sxtxi umna u'jjwe kwe'sx fxi'zenxis [ukawe'sx yu'çenxi yuwe](Justicia_Propia) [wãt fxi'zewaja's pakwen u'jnxi](Plan_Vida) fxiy fxiy ku'ta  ji'pha [nasawe'sx pkhakheçxa umna u'jnxi](Tejido_Social) na'w txhudenxi ûsa [kwe'sx ukawe'sx mjînxi](Gobierno_Propio) pu'yaksawe'sx, [wãt wãt fxi'zenxi,  piyayuwe, yu'çenxi](Salud_Educacion_Justicia)
+
+- intent: frase_24_25
+  examples: |
+    - [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa), neesutx meslu nxuuwã'satxis jiyun u'jkan, puutxwe'wna u'jkan, fxizen u'jkan, dewen ukan vxite kãame u'jkan txã'w nxuuçxa puutx ja'da wãt fxi'zeya 
+    - Kwe'sx kiwe [txãntey nasawe'sx pekunxi kiwe](Territorio_Ancestral_Pueblo_Nasa) naa tek yakthaw puutxwe'wna pekhuju' êete ksxa'w we'sxyak, kiwe ksxa'w we'sxyak vxite tasxuj ksxa'w we'sxyak txãta' pu'yaksa nasa çxhabtxis
+    - [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa), neesutx meslu nxuuwã'satxis jiyun u'jkan
+    - [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa), puutxwe'wna u'jkan, fxizen u'jkan, dewen ukan vxite kãame u'jkan txã'w nxuuçxa puutx ja'da wãt fxi'zeya 
+    - [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa) dewen ukan vxite kãame u'jkan txã'w nxuuçxa puutx ja'da wãt fxi'zeya
+    - Kwe'sx kiwe [txãntey nasawe'sx pekunxi kiwe](Territorio_Ancestral_Pueblo_Nasa) naa tek yakthaw puutxwe'wna pekhuju' êete
+    - [txãntey nasawe'sx pekunxi kiwe](Territorio_Ancestral_Pueblo_Nasa) ksxa'w we'sxyak, kiwe ksxa'w we'sxyak vxite tasxuj ksxa'w we'sxyak txãta' pu'yaksa nasa çxhabtxis
+    - [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa), neesutx meslu nxuuwã'satxis jiyun u'jkan, puutxwe'wna u'jkan, fxizen u'jkan, dewen ukan vxite kãame u'jkan txã'w nxuuçxa puutx ja'da wãt fxi'zeya  Kwe'sx kiwe [txãntey nasawe'sx pekunxi kiwe](Territorio_Ancestral_Pueblo_Nasa) naa tek yakthaw puutxwe'wna pekhuju' êete ksxa'w we'sxyak, kiwe ksxa'w we'sxyak vxite tasxuj ksxa'w we'sxyak txãta' pu'yaksa nasa çxhabtxis
+    - [ksxa'w we'sxyak neesnxi](Espiritualidad_Nasa), neesutx meslu nxuuwã'satxis jiyun u'jkan, puutxwe'wna u'jkan [txãntey nasawe'sx pekunxi kiwe](Territorio_Ancestral_Pueblo_Nasa) naa tek yakthaw puutxwe'wna pekhuju' êete ksxa'w we'sxyak
+
+- intent: frase_20_21
+  examples: |
+    - Nasawe'sxtxi ukawe'xtxi dxi'j kiknkhe [jwêe sxigkanme] (Autoridad_Tradicional) [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica) 
+    - [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya, pêykaya vxite nwêsehya. 
+    - Nasawe'sxtxi ukawe'xtxi dxi'j kiknkhe [jwêe sxigkanme] (Autoridad_Tradicional) [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica) [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya, pêykaya vxite nwêsehya. 
+    - ukawe'xtxi dxi'j kiknkhe [jwêe sxigkanme] (Autoridad_Tradicional) [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica) [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya.
+    - Nasawe'sxtxi  [jwêe sxigkanme] (Autoridad_Tradicional) [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica) [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya, pêykaya vxite nwêsehya.
+    - [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica) [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya
+    - [nxafxteyu' nwe'sx yuwe](Defensa_Familia) pêykaya vxite nwêsehya 
+  
+# - intent: frase_7_10
+#   examples: |
+#     - agregar
+
+# - intent : frase_8_12
+#   examples: |
+#     - agregar
+
+
+# ========================================== 
+# FRASES Y ESTRUCTURAS EN NASA YUWE (ENTIDADES)  
+# ==========================================
+- intent: frase_20_21
+  examples: |
+    - Nasawe'sxtxi ukawe'xtxi dxi'j kiknkhe [jwêe sxigkanme](Autoridad_Tradicional) [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica)
+    - [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya, pêykaya vxite nwêsehya.
+    - Nasawe'sxtxi ukawe'xtxi dxi'j kiknkhe [jwêe sxigkanme](Autoridad_Tradicional) [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica) [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya, pêykaya vxite nwêsehya.
+    - ukawe'xtxi dxi'j kiknkhe [jwêe sxigkanme](Autoridad_Tradicional) [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica) [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya.
+    - Nasawe'sxtxi [jwêe sxigkanme](Autoridad_Tradicional) [yuumeteyu' yu'çen](Oralidad) txhey txãwyute [wãt wãt yah fxi'zena](Convivencia_Armonica) [nxafxteyu' nwe'sx yuwe](Defensa_Familia) txajuk ya piyasa ewkweçxa fxiczeya, pêykaya vxite nwêsehya.
+
+- intent: frase_7_10
+  examples: |
+    - [Kwe'sx Kiwe](Territorio_Sagrado) yac fxi'zenite [The Wala](Autoridad_Espiritual) [Ksa'w Walawe'sx](Espiritus_Mayores) peeyka [Saakhelu](Ritual_Sagrado) yuuya.
+    - [The Wala](Autoridad_Tradicional) [Ksa'w Walawe'sx](Espiritus_Mayores) pkhakhenite [Kwe'sx Kiwe](Territorio_Sagrado) wãt wãt fxi'zewa'j.
+    - [Kwe'sx Kiwe](Territorio_Sagrado) [Saakhelu](Ritual_Sagrado) yuuçxa [The Wala](Autoridad_Espiritual) yuwe nwêsehya.
+    - Nasawe'sxtxi [Ksa'w Walawe'sx](Espiritus_Mayores) [The Wala](Autoridad_Espiritual) kikh [Kwe'sx Kiwe](Territorio_Sagrado) pkhakhesa.
+    - [Kwe'sx Kiwe](Territorio_Sagrado) peeyka [The Wala](Autoridad_Espiritual) [Saakhelu](Ritual_Sagrado) yuuya fxiczeya.
+
+- intent: frase_8_12
+  examples: |
+    - [Tulpa](Espacio_Sagrado_Tulpa) te'jte [Nasa Yuwe](Lengua_Materna) [Kwe'sx Fxi'w](Educacion_Propia) nasa yuwe [piyasa](Pedagogia_Propia) ewkweçxa.
+    - [Tulpa](Espacio_Sagrado_Tulpa) te'jte [Nasa Yuwe](Lengua_Materna) piyaya [Kwe'sx Fxi'w](Educacion_Propia) luuçxwe'sx.
+    - [Kwe'sx Fxi'w](Educacion_Propia) te'jte luuçxwe'sxtxi [Nasa Yuwe](Lengua_Materna) [Tulpa](Espacio_Sagrado_Tulpa) pkhakhen [piyasa](Pedagogia_Propia).
+    - [Nasa Yuwe](Lengua_Materna) [Tulpa](Espacio_Sagrado_Tulpa) te'jte ya [piyasa](Pedagogia_Propia) wãt wãt fxi'zenite.
+    - [Tulpa](Espacio_Sagrado_Tulpa) te'jte [Kwe'sx Fxi'w](Educacion_Propia) [Nasa Yuwe](Lengua_Materna) nwêsehya.
+
+
+# ========================================== 
+# TEMAS DEL PLAN DE VIDA Y RESEÑA HISTÓRICA 
+# ==========================================
+- intent: preguntar_historia_cabildo
+  examples: |
+    - ¿Cómo se fundó el cabildo Ukawe'sx Tha'?
+    - Cuéntame la historia del asentamiento en Alto Nápoles
+    - ¿Cuándo llegaron las familias desplazadas a La Buitrera?
+    - ¿Qué sabes sobre la historia del cabildo?
+    - Cuéntame acerca de la historia del cabildo.
+    - ¿Quiénes lideraron la liberación de la Madre Tierra el 25 de septiembre del 2009?
+
+- intent: preguntar_cosmovision_espiritualidad
+  examples: |
+    - ¿Qué significa la Tulpa para el pueblo Nasa?
+    - ¿Cuáles son los rituales sagrados del pueblo Nasa?
+    - ¿En qué consiste el ritual del Saakhelu?
+    - ¿Qué es el Cxapuc en el mes de noviembre?
+    - ¿Qué función cumple el The Wala o médico tradicional?
+    - ¿Quiénes son los Ksa'w Walawe'sx o espíritus mayores?
+
+- intent: preguntar_autoridades_gobierno_propio 
+  examples: |
+    - ¿Cómo está organizada la autoridad y el Gobierno Propio?
+    - ¿Quién es el Ne'jwe'sx?
+    - ¿Qué cargo tiene el Puýaksa y el Sa't Ne'jwe'sx?
+    - ¿Qué función cumplen los alguaciles o Nasa Pkhaksa?
+    - ¿Cuál es la máxima autoridad del cabildo?
+
+- intent: preguntar_territorio_derechos 
+  examples: |
+    - ¿Qué dice la Sentencia T-282 de 2011 de la Corte Constitucional?
+    - ¿Por qué decimos que la lengua es nuestro territorio en la ciudad?
+    - ¿Por qué no tenemos resguardo en Cali?
+    - ¿Qué derechos nos ampara la Ley 89 de 1890 y el Convenio 169 de la OIT?
+    - ¿Cómo ampara la Constitución de 1991 nuestra jurisdicción especial indígena?
+
+- intent: preguntar_buen_vivir_educacion_salud
+  examples: |
+    - ¿Qué es el Plan de Vida del Cabildo?
+    - ¿Qué es la escuela Kwe'sx Fxi'w o semillas de vida?
+    - ¿Cómo se enseña el Nasa Yuwe a los niños de 1 a 5 años?
+    - ¿Qué papel cumplen las parteras, pulseadoras y sobanderas?
+    - ¿Qué significado tienen los tejidos como la jigra, el chumbe y la ruana?
+
+- intent: consultar_termino_nasayuwe
+  examples: |
+    - ¿Qué significa la palabra [Ne'jwe'sx](palabra_nasa)?
+    - ¿Cómo se dice gobernador en Nasa Yuwe?
+    - ¿Qué traduce [Kiwe Thegsa](palabra_nasa)?
+    - ¿Qué significa [Kwe'sx Kiwe](palabra_nasa)?
+    - Dime el significado de [Saakhelu](palabra_nasa)
+    - ¿Qué quiere decir [Cxapuc](palabra_nasa)?
+
+- intent: preguntar_felicidad_buen_vivir
+  examples: |
+    - ¿Qué es para usted la felicidad?
+    - ¿Qué significa la felicidad para el pueblo Nasa?
+    - ¿Cómo se entiende el buen vivir en la comunidad?
+    - ¿Qué es [wët wët fxi'zenxi](Cosmovision\_Armonia)?
+    - Explícame el concepto de [wãt wãt yah fxi'zena](Convivencia\_Armonica)

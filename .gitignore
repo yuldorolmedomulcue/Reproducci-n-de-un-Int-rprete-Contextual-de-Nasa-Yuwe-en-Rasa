@@ -1,0 +1,8 @@
+.venv/
+venv/
+.rasa/
+models/
+__pycache__/
+*.pyc
+.vscode/
+.idea/

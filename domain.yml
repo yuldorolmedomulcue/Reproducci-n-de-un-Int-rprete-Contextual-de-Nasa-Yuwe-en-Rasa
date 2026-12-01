@@ -1,0 +1,355 @@
+version: "3.1"
+
+intents:
+  - frase_1_2_3
+  - frase_36_31
+  - frase_4_5
+  - frase_6
+  - frase_50
+  - frase_43_44
+  - frase_42_46
+  - frase_49
+  - frase_33_34_35
+  - frase_38_39
+  - frase_41_48_30_18
+  - frase_37_40_45_19
+  - frase_47
+  - frase_32
+  - frase_14
+  - frase_15
+  - frase_27_28
+  - frase_24_25
+  - frase_20_21
+  - frase_7_10
+  - frase_8_12
+  - preguntar_historia_cabildo
+  - preguntar_cosmovision_espiritualidad
+  - preguntar_autoridades_gobierno_propio
+  - preguntar_territorio_derechos
+  - preguntar_buen_vivir_educacion_salud
+  - consultar_termino_nasayuwe
+  - preguntar_felicidad_buen_vivir
+
+entities:
+  - Territorio_Madre_Tierra
+  - Autonomia_Territorial
+  - Memoria_Historica
+  - Estados
+  - Participacion_Comunitaria
+  - Derecho_Territorial
+  - Desplazamiento
+  - Resistencia_Unidad
+  - Conflicto_Armado
+  - Diversidad_Etnica_Cultural
+  - Resistencia_Pacifica
+  - Caminos_Resistencia
+
+  - Cultura_Autonomia
+  - Recuperacion_Tierras_Resguardo
+  - Dignidad_Humana
+  - Espiritualidad_Nasa
+  - Defensa_Territorio
+  - Autoridad_Propia
+
+  - Gobierno_Propio
+  - Convivencia_Armonica
+
+  - Cabildo_Abierto
+
+  - Plan_Vida
+  - Justicia_Propia
+  - Tejido_Social
+  - Salud_Educacion_Justicia
+
+  - Territorio_Ancestral_Pueblo_Nasa
+  - Autoridad_Tradicional
+  - Oralidad
+  - Defensa_Familia
+
+  - Territorio_Sagrado 
+  - Autoridad_Espiritual 
+  - Espiritus_Mayores 
+  - Ritual_Sagrado 
+  - Espacio_Sagrado_Tulpa 
+  - Lengua_Materna 
+  - Educacion_Propia 
+  - Pedagogia_Propia 
+  - palabra_nasa
+
+slots: #marcadores
+  Territorio_Madre_Tierra:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: Territorio_Madre_Tierra
+  Autonomia_Territorial:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: Autonomia_Territorial
+  Memoria_Historica:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Memoria_Historica
+  Estados:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: Estados
+
+  Participacion_Comunitaria:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: Participacion_Comunitaria
+  Derecho_Territorial:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: Derecho_Territorial
+
+  Desplazamiento:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Desplazamiento
+
+  Resistencia_Unidad:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Resistencia_Unidad
+
+  Conflicto_Armado:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Conflicto_Armado
+
+  Diversidad_Etnica_Cultural:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Diversidad_Etnica_Cultural
+
+  Resistencia_Pacifica:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Resistencia_Pacifica
+  
+  Caminos_Resistencia:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Caminos_Resistencia
+
+
+  Cultura_Autonomia:
+      type: text
+      influence_conversation: false
+      mappings:
+        - type: from_entity
+          entity: Cultura_Autonomia
+
+  Recuperacion_Tierras_Resguardo:
+      type: text
+      influence_conversation: false
+      mappings:
+        - type: from_entity
+          entity: Recuperacion_Tierras_Resguardo
+
+  Dignidad_Humana:
+      type: text
+      influence_conversation: false
+      mappings:
+        - type: from_entity
+          entity: Dignidad_Humana
+
+  Espiritualidad_Nasa:
+      type: text
+      influence_conversation: false
+      mappings:
+        - type: from_entity
+          entity: Espiritualidad_Nasa
+
+  Defensa_Territorio:
+      type: text
+      influence_conversation: false
+      mappings:
+        - type: from_entity
+          entity: Defensa_Territorio
+
+  Autoridad_Propia:
+      type: text
+      influence_conversation: false
+      mappings:
+        - type: from_entity
+          entity: Autoridad_Propia
+
+  Gobierno_Propio:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Gobierno_Propio
+  
+  Convivencia_Armonica:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Convivencia_Armonica
+
+  Cabildo_Abierto:     
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Cabildo_Abierto
+  
+  Plan_Vida:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Plan_Vida
+  Justicia_Propia:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Justicia_Propia
+  Tejido_Social:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Tejido_Social
+  Salud_Educacion_Justicia:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Salud_Educacion_Justicia
+  
+  Territorio_Ancestral_Pueblo_Nasa:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity 
+        entity: Territorio_Ancestral_Pueblo_Nasa
+  
+  Autoridad_Tradicional:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Autoridad_Tradicional 
+  
+  Oralidad:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Oralidad  
+  Defensa_Familia:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: Defensa_Familia
+
+responses: #en espaniol
+  utter_frase_20_21:
+    - text: |
+        "Enseñanza tradicional Nasa: Siguiendo las directrices de las autoridades tradicionales sin desviarse (jwêe sxigkanme), a través de la oralidad y la palabra compartida (yuumeteyu' yu'çen), se construye la convivencia armónica (wãt wãt yah fxi'zena). En el seno familiar, nuestra lengua materna (nxafxteyu' nwe'sx yuwe) es el pilar para aprender, vivir en dignidad, respetar y escuchar los consejos de los mayores."
+
+  utter_frase_7_10:
+    - text: |
+        "Kwe'sx Kiwe (Nuestra Madre Tierra) y la espiritualidad Nasa: Guiados por los The Wala (médicos ancestrales) y en conexión espiritual con los Ksa'w Walawe'sx (espíritus mayores), celebramos el ritual del Saakhelu para armonizar y revitalizar la tierra, recordando que el territorio es un ser vivo que nos da vida y abrigo."
+
+  utter_frase_8_12:
+    - text: |
+        "Transmisión oral en la Tulpa y Kwe'sx Fxi'w: La lengua Nasa Yuwe y la educación propia se gestan al calor de la Tulpa (fogón tradicional) desde los primeros años de vida familiar. En la escuela Kwe'sx Fxi'w (Semillas de Vida), los niños aprenden a escuchar y hablar la lengua de sus ancestros para asegurar la pervivencia cultural en la ciudad."
+
+  utter_historia_cabildo:
+    - text: |
+        "El Cabildo Indígena Nasa Ukawe’sx Tha’ se fundó a partir del asentamiento de familias desplazadas por el conflicto armado en el departamento del Cauca (resguardos de San Lorenzo de Caldono, Toribío, Pitayó, Morales, Silvia y Jambaló). El 25 de septiembre de 2009, bajo el liderazgo del mayor Jesús Caviche y otros líderes, se realizó la recuperación y liberación pacífica de terrenos ejidales en el cerro de Alto Nápoles (sector Torre Las Minas, La Buitrera, Comuna 18 de Cali). El 15 de mayo de 2010 se constituyó legal y formalmente el Cabildo en Asamblea General y se posesionó su primer gobernador, Ezequiel Campo."
+
+  utter_cosmovision_espiritualidad:     
+    - text: |
+        "Para el pueblo Nasa, la espiritualidad es el eje central de la vida comunitaria y se vive alrededor de la Tulpa (el fogón ancestral de tres piedras). Se reconocen a los espíritus mayores (Ksa'w Walawe'sx) y la guía espiritual del The Wala (médico tradicional). Existen cuatro rituales sagrados según el calendario propio:
+        1) Marzo: Apagar el fogón y refrescamiento. 
+        2) Junio: Año Nuevo Nasa y solsticio. 
+        3) Julio/Agosto: El Saakhelu (consagración y armonización de las semillas). 
+        4) Noviembre: El Cxapuc (ofrenda de alimentos y pagamento a los espíritus de los mayores difuntos)."
+
+  utter_autoridades_gobierno_propio:
+    - text: |
+        "La estructura del Gobierno Propio (Kwe’sx Ne’jwe’sx) se orienta bajo el mandato de los mayores y la Asamblea Comunitaria (Nasa Küh Wala), que es la máxima autoridad decisoria. La Plana Mayor del Cabildo está integrada por:
+        - Ne’jwe’sx (Gobernador / Thë’sa Ne’jwe’sx) 
+        - Puýaksa (Vicegobernadora / Suplente) 
+        - Sa’t Ne’jwe’sx (Cacique / Capitán) 
+        - Yu’txpëësa (Consejero) 
+        - Ec Fxi’sa (Secretario General) 
+        - Vxu Jxawsa (Tesorera) 
+        - Thegu Wala (Fiscal Mayor) 
+        - Kmaajxi’sa Wala (Alcalde Mayor) 
+        - Yaatulwe’sx (Comisario Mayor) 
+        - Nasa Pkhaksa / Yuwe Thuthe’sa Wala (Alguaciles)
+        - Kiwe Thegsa (Guardia Indígena, guardianes y protectores del territorio y la cultura)."
+
+  utter_territorio_derechos:
+    - text: |
+        "El territorio es el tronco de nuestro Plan de Vida. Al estar en la ciudad, afirmamos que 'el Nasa Yuwe es nuestro territorio en la ciudad', pues la lengua mantiene nuestra identidad viva.
+        Jurídicamente nos sustentan:
+        - La Sentencia T-282 de 2011 de la Corte Constitucional (que reconoció la vulneración de derechos de las 120 familias de Alto Nápoles y ordenó garantizar territorio digno y respeto a la autonomía indígena frente a intentos de desalojo). 
+        - La Constitución Política de 1991 (artículo 246 sobre Jurisdicción Especial Indígena). 
+        - La Ley 89 de 1890 y el Convenio 169 de la OIT (Ley 21 de 1991)."
+
+  utter_buen_vivir_educacion_salud:
+    - text: |
+          "El Buen Vivir en Alto Nápoles se proyecta a través de los programas de Educación y Salud Propia:
+          - Educación Propia: Se fortalece en la escuela comunitaria Kwe’sx Fxi’w (Semillas de Vida) con el Proyecto Educativo Comunitario (PEC), enseñando Nasa Yuwe a los niños desde temprana edad. 
+          - Salud Propia: Se articula en el SISPI, liderada por The Walas, parteras, pulseadoras y sobanderas, recuperando plantas curativas en el Tul (huerta medicinal). 
+          - Simbología y Tejidos: Las mujeres dadoras de vida tejen la jigra (para cosechas), la cuantandera (bolso de los médicos ancestrales), el chumbe (para cargar y proteger a los bebés) y la ruana (tejido de la vida)."
+
+  utter_felicidad_buen_vivir: 
+    - text: | 
+        "Para el Pueblo Nasa en el Cabildo Ukawe’sx Tha’, la felicidad es el Buen Vivir (Wët wët fxi’zenxi / Wãt wãt yah fxi'zena). No es un asunto individual ni económico, sino la vivencia digna y armónica en comunidad. Significa mantener el equilibrio físico y espiritual guiados por los mayores y la Tulpa, el bienestar integral de la familia, el fortalecimiento de nuestra lengua materna y la defensa de la Madre Tierra (Kwe'sx Kiwe) como espacio sagrado de vida y pervivencia."
+
+
+actions:
+  - action_frase_1_2_3
+  - action_frase_36_31
+  - action_frase_4_5
+  - action_frase_6
+  - action_frase_50
+  - action_frase_43_44
+  - action_frase_42_46
+  - action_frase_49
+  - action_frase_33_34_35
+  - action_frase_38_39
+  - action_frase_41_48_30_18
+  - action_frase_37_40_45_19
+  - action_frase_47
+  - action_frase_32
+  - action_frase_14
+  - action_frase_15
+  - action_frase_27_28
+  - action_frase_24_25
+  - action_frase_20_21
+  - action_consultar_diccionario_nasa
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

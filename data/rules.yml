@@ -1,0 +1,147 @@
+version: "3.1"
+
+rules:
+  - rule: responder historia valores y principios
+    steps:
+      - intent: frase_1_2_3
+      - action: action_frase_1_2_3
+  - rule: responder valores
+    steps:
+      - intent: frase_36_31
+      - action: action_frase_36_31
+
+  - rule: responder al gobierno
+    steps:
+      - intent: frase_4_5
+      - action: action_frase_4_5
+  
+  - rule: responder desplazamiento
+    steps:
+      - intent: frase_6
+      - action: action_frase_6
+
+  - rule: responder resistencia unidad
+    steps:
+      - intent: frase_50
+      - action: action_frase_50
+  
+  - rule: responder conflicto armado resistencia
+    steps:
+      - intent: frase_15
+      - action: action_frase_15
+
+  - rule: responder conflicto armado y memoria
+    steps:
+      - intent: frase_43_44
+      - action: action_frase_43_44
+
+  - rule: responder diversidad cultural y resistencia pacífica
+    steps:
+      - intent: frase_42_46
+      - action: action_frase_42_46
+
+  - rule: responder comunidad fortalecida
+    steps:
+      - intent: frase_49
+      - action: action_frase_49
+
+  - rule: responder recuperacion de tierras
+    steps:
+      - intent: frase_33_34_35
+      - action: action_frase_33_34_35
+
+  - rule: responder recuperacion tierras, memoria historica, dignidad humana
+    steps:
+      - intent: frase_38_39
+      - action: action_frase_38_39
+
+  - rule: responder espiritualidad
+    steps:
+      - intent: frase_41_48_30_18
+      - action: action_frase_41_48_30_18
+
+  - rule: responder defensa territorio
+    steps:
+      - intent: frase_37_40_45_19
+      - action: action_frase_37_40_45_19
+      
+  - rule: responder Convivencia
+    steps: 
+      - intent: frase_47
+      - action: action_frase_47
+  - rule: responder cabildo 
+    steps: 
+      - intent: frase_32
+      - action: action_frase_32
+  
+  - rule: responder autonomia territorial violencia
+    steps:
+      - intent: frase_14
+      - action: action_frase_14
+  
+  - rule: responder autonomia territorial y gobierno propio
+    steps:
+      - intent: frase_27_28
+      - action: action_frase_27_28
+  
+  - rule: responmder autonomia y gobierno
+    steps:
+      - intent: frase_24_25
+      - action: action_frase_24_25
+
+  # Comentada porque entraba en conflicto con la regla nueva para frase_20_21 (ambas usaban el mismo intent)
+  # - rule: responder espiritualidad y territorio ancestral
+  #   steps:
+  #     - intent: frase_20_21
+  #     - action: action_frase_20_21
+
+  - rule: Responder a frase_20_21 (Autoridad y Convivencia) 
+    steps: 
+      - intent: frase_20_21 
+      - action: utter_frase_20_21
+  
+  - rule: Responder a frase_7_10 (Madre Tierra y Espiritualidad) 
+    steps: 
+      - intent: frase_7_10 
+      - action: utter_frase_7_10
+
+
+  - rule: Responder a frase_8_12 (Tulpa y Educacion Propia) 
+    steps: 
+      - intent: frase_8_12 
+      - action: utter_frase_8_12
+
+  - rule: Responder historia del Cabildo 
+    steps: 
+      - intent: preguntar_historia_cabildo 
+      - action: utter_historia_cabildo
+
+  - rule: Responder cosmovision y espiritualidad 
+    steps: 
+      - intent: preguntar_cosmovision_espiritualidad 
+      - action: utter_cosmovision_espiritualidad
+
+  - rule: Responder autoridades y gobierno propio 
+    steps: 
+      - intent: preguntar_autoridades_gobierno_propio 
+      - action: utter_autoridades_gobierno_propio
+
+  - rule: Responder territorio y derechos 
+    steps: 
+      - intent: preguntar_territorio_derechos 
+      - action: utter_territorio_derechos
+
+  - rule: Responder buen vivir educacion y salud 
+    steps: 
+      - intent: preguntar_buen_vivir_educacion_salud 
+      - action: utter_buen_vivir_educacion_salud
+
+  - rule: Consultar diccionario o termino especifico en Nasa Yuwe 
+    steps: 
+      - intent: consultar_termino_nasayuwe 
+      - action: action_consultar_diccionario_nasa
+  
+  - rule: Responder que es la felicidad o buen vivir 
+    steps: 
+      - intent: preguntar_felicidad_buen_vivir 
+      - action: utter_felicidad_buen_vivir

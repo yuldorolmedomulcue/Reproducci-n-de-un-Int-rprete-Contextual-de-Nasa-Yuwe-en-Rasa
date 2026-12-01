@@ -1,0 +1,769 @@
+[
+  {
+    "text": "kwe'sx una nasa we'sx kwe'sx nasatxis naa u'pta çxhab walasu kaanxi",
+    "entities": [
+      {
+        "start": 11,
+        "end": 21,
+        "value": "nasa we'sx",
+        "entity": "Participacion_Comunitaria"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Participacion_Comunitaria",
+        "start": 4,
+        "end": 6,
+        "confidence_entity": 0.6865105032920837,
+        "value": "sx",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Participacion_Comunitaria",
+        "start": 11,
+        "end": 18,
+        "confidence_entity": 0.939910352230072,
+        "value": "nasa we",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "tegunxa ãn kwe'sx uma kiwes subwasametewa nasa we'sx kaanxi txãwe'sx eçfxi'nxi ûsteyu' thêsa kiwe yuwe puiinxitxis eskhe vxitna yuhta nasa we'sxitxis vxite nasatx dukna",
+    "entities": [
+      {
+        "start": 42,
+        "end": 52,
+        "value": "nasa we'sx",
+        "entity": "Participacion_Comunitaria"
+      },
+      {
+        "start": 87,
+        "end": 133,
+        "value": "thêsa kiwe yuwe puiinxitxis eskhe vxitna yuhta",
+        "entity": "Derecho_Territorial"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Participacion_Comunitaria",
+        "start": 15,
+        "end": 17,
+        "confidence_entity": 0.7228497266769409,
+        "value": "sx",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Participacion_Comunitaria",
+        "start": 42,
+        "end": 49,
+        "confidence_entity": 0.8774795532226562,
+        "value": "nasa we",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Derecho_Territorial",
+        "start": 87,
+        "end": 133,
+        "confidence_entity": 0.9879785776138306,
+        "value": "thêsa kiwe yuwe puiinxitxis eskhe vxitna yuhta",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Participacion_Comunitaria",
+        "start": 134,
+        "end": 141,
+        "confidence_entity": 0.5999559164047241,
+        "value": "nasa we",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "nasa we'sx, kwe'sx nasatxis naa u'pta çxhab walasu kaanxi txãwe'sx eçfxi'nxi ûsteyu' tegunxa ãn kwe'sx uma kiwes subwasametewa thêsa kiwe yuwe puiinxitxis eskhe vxitna yuhta nasa we'sxitxis vxite nasatx dukna",
+    "entities": [
+      {
+        "start": 0,
+        "end": 10,
+        "value": "nasa we'sx",
+        "entity": "Participacion_Comunitaria"
+      },
+      {
+        "start": 127,
+        "end": 173,
+        "value": "thêsa kiwe yuwe puiinxitxis eskhe vxitna yuhta",
+        "entity": "Derecho_Territorial"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Participacion_Comunitaria",
+        "start": 0,
+        "end": 10,
+        "confidence_entity": 0.770871639251709,
+        "value": "nasa we'sx",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Derecho_Territorial",
+        "start": 127,
+        "end": 173,
+        "confidence_entity": 0.9925636649131775,
+        "value": "thêsa kiwe yuwe puiinxitxis eskhe vxitna yuhta",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Participacion_Comunitaria",
+        "start": 174,
+        "end": 181,
+        "confidence_entity": 0.5866416096687317,
+        "value": "nasa we",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Kwe'sxwa pêeykathasuthaw maz nasa ûsnetkhaw naa kiwete Fxiy fxiy nasa we'sxa '",
+    "entities": [
+      {
+        "start": 55,
+        "end": 76,
+        "value": "Fxiy fxiy nasa we'sxa",
+        "entity": "Diversidad_Etnica_Cultural"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Diversidad_Etnica_Cultural",
+        "start": 29,
+        "end": 33,
+        "confidence_entity": 0.8737116456031799,
+        "value": "nasa",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Diversidad_Etnica_Cultural",
+        "start": 55,
+        "end": 76,
+        "confidence_entity": 0.8397132158279419,
+        "value": "fxiy fxiy nasa we'sxa",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "fxiy fxiy nasa we'sxa ' teeçx na'wçxa çxhaçxçxhaçxha yujun ûswa' yuuna Kwe'sxwa pêeykathasuthaw maz nasa ûsnetkhaw naa kiwete Fxiy fxiy nasa we'sxa ' teeçx na'wçxa çxhaçxçxhaçxha yujun ûswa' yuuna",
+    "entities": [
+      {
+        "start": 0,
+        "end": 21,
+        "value": "fxiy fxiy nasa we'sxa",
+        "entity": "Diversidad_Etnica_Cultural"
+      },
+      {
+        "start": 38,
+        "end": 70,
+        "value": "çxhaçxçxhaçxha yujun ûswa' yuuna",
+        "entity": "Resistencia_Pacifica"
+      },
+      {
+        "start": 126,
+        "end": 147,
+        "value": "Fxiy fxiy nasa we'sxa",
+        "entity": "Diversidad_Etnica_Cultural"
+      },
+      {
+        "start": 164,
+        "end": 196,
+        "value": "çxhaçxçxhaçxha yujun ûswa' yuuna",
+        "entity": "Resistencia_Pacifica"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Diversidad_Etnica_Cultural",
+        "start": 0,
+        "end": 21,
+        "confidence_entity": 0.7443439364433289,
+        "value": "fxiy fxiy nasa we'sxa",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 38,
+        "end": 63,
+        "confidence_entity": 0.7645989656448364,
+        "value": "çxhaçxçxhaçxha yujun ûswa",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 65,
+        "end": 70,
+        "confidence_entity": 0.9985937476158142,
+        "value": "yuuna",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Diversidad_Etnica_Cultural",
+        "start": 100,
+        "end": 104,
+        "confidence_entity": 0.8913614749908447,
+        "value": "nasa",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Diversidad_Etnica_Cultural",
+        "start": 126,
+        "end": 147,
+        "confidence_entity": 0.9054737687110901,
+        "value": "fxiy fxiy nasa we'sxa",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 164,
+        "end": 189,
+        "confidence_entity": 0.7742873430252075,
+        "value": "çxhaçxçxhaçxha yujun ûswa",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 191,
+        "end": 196,
+        "confidence_entity": 0.9984042048454285,
+        "value": "yuuna",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "teeçx na'wçxa çxhaçxçxhaçxha yujun ûswa' yuuna Kwe'sxwa pêeykathasuthaw maz nasa ûsnetkhaw naa kiwete Fxiy fxiy nasa we'sxa ' teeçx na'wçxa çxhaçxçxhaçxha yujun ûswa' yuuna",
+    "entities": [
+      {
+        "start": 14,
+        "end": 46,
+        "value": "çxhaçxçxhaçxha yujun ûswa' yuuna",
+        "entity": "Resistencia_Pacifica"
+      },
+      {
+        "start": 102,
+        "end": 123,
+        "value": "Fxiy fxiy nasa we'sxa",
+        "entity": "Diversidad_Etnica_Cultural"
+      },
+      {
+        "start": 140,
+        "end": 172,
+        "value": "çxhaçxçxhaçxha yujun ûswa' yuuna",
+        "entity": "Resistencia_Pacifica"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 14,
+        "end": 39,
+        "confidence_entity": 0.7796527743339539,
+        "value": "çxhaçxçxhaçxha yujun ûswa",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 41,
+        "end": 46,
+        "confidence_entity": 0.9985565543174744,
+        "value": "yuuna",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Diversidad_Etnica_Cultural",
+        "start": 76,
+        "end": 80,
+        "confidence_entity": 0.854465663433075,
+        "value": "nasa",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Diversidad_Etnica_Cultural",
+        "start": 102,
+        "end": 123,
+        "confidence_entity": 0.8855838775634766,
+        "value": "fxiy fxiy nasa we'sxa",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 140,
+        "end": 165,
+        "confidence_entity": 0.7958905100822449,
+        "value": "çxhaçxçxhaçxha yujun ûswa",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 167,
+        "end": 172,
+        "confidence_entity": 0.9988293051719666,
+        "value": "yuuna",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Çxhaçxha yahtxte ewsa vxan u'jwena çxhaçxçxhaçxha",
+    "entities": [
+      {
+        "start": 0,
+        "end": 16,
+        "value": "Çxhaçxha yahtxte",
+        "entity": "Resistencia_Pacifica"
+      },
+      {
+        "start": 27,
+        "end": 49,
+        "value": "u'jwena çxhaçxçxhaçxha",
+        "entity": "Caminos_Resistencia"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 0,
+        "end": 16,
+        "confidence_entity": 0.8940040469169617,
+        "value": "Çxhaçxha yahtxte",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Caminos_Resistencia",
+        "start": 27,
+        "end": 34,
+        "confidence_entity": 0.971971869468689,
+        "value": "u'jwena",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Resistencia_Pacifica",
+        "start": 35,
+        "end": 49,
+        "confidence_entity": 0.49485331773757935,
+        "value": "çxhaçxçxhaçxha",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "kwe'sx uma kiwes puiinxi ' ekahnasa kiwes subna kuhte txãwey çaam atsatx",
+    "entities": [
+      {
+        "start": 0,
+        "end": 24,
+        "value": "kwe'sx uma kiwes puiinxi",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 0,
+        "end": 24,
+        "confidence_entity": 0.969215989112854,
+        "value": "kwe'sx uma kiwes puiinxi",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 36,
+        "end": 41,
+        "confidence_entity": 0.8260343074798584,
+        "value": "kiwes",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Naa Caucate kiwe pa'ka meh puîn ûsthaw, txãpaka  nasawe'sxa ptxunxi ûsthaw",
+    "entities": [
+      {
+        "start": 12,
+        "end": 38,
+        "value": "kiwe pa'ka meh puîn ûsthaw",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 12,
+        "end": 38,
+        "confidence_entity": 0.856910765171051,
+        "value": "kiwe pa'ka meh puîn ûsthaw",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 68,
+        "end": 74,
+        "confidence_entity": 0.7402225136756897,
+        "value": "ûsthaw",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "kwe'sx uma kiwes puiinxi ' kçxhaçxhan ûsa ksxabuçxha çxhãçxha yujun ûswa'ja's, ekahnasa kiwes subna kuhte txãwey çaam atsatx, Naa Caucate kiwe pa'ka meh puîn ûsthaw, txãpaka  nasawe'sxa ptxunxi ûsthaw kwe'sx uma kiwe puiinxi ' meh thu'thesa yuçxa ûsa ekah we'sxyak",
+    "entities": [
+      {
+        "start": 0,
+        "end": 24,
+        "value": "kwe'sx uma kiwes puiinxi",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      },
+      {
+        "start": 138,
+        "end": 164,
+        "value": "kiwe pa'ka meh puîn ûsthaw",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      },
+      {
+        "start": 201,
+        "end": 224,
+        "value": "kwe'sx uma kiwe puiinxi",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 0,
+        "end": 24,
+        "confidence_entity": 0.972722589969635,
+        "value": "kwe'sx uma kiwes puiinxi",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 138,
+        "end": 164,
+        "confidence_entity": 0.9402145147323608,
+        "value": "kiwe pa'ka meh puîn ûsthaw",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 194,
+        "end": 200,
+        "confidence_entity": 0.9341854453086853,
+        "value": "ûsthaw",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 201,
+        "end": 224,
+        "confidence_entity": 0.7542185187339783,
+        "value": "kwe'sx uma kiwe puiinxi",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 227,
+        "end": 230,
+        "confidence_entity": 0.7694459557533264,
+        "value": "meh",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "kwe'sx uma kiwes puiinxi ' kçxhaçxhan ûsa ksxabuçxha çxhãçxha yujun ûswa'ja's, ekahnasa kiwes subna kuhte txãwey çaam atsatx, Naa Caucate kiwe pa'ka meh puîn ûsthaw",
+    "entities": [
+      {
+        "start": 0,
+        "end": 24,
+        "value": "kwe'sx uma kiwes puiinxi",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      },
+      {
+        "start": 138,
+        "end": 164,
+        "value": "kiwe pa'ka meh puîn ûsthaw",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 0,
+        "end": 24,
+        "confidence_entity": 0.9564955234527588,
+        "value": "kwe'sx uma kiwes puiinxi",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 88,
+        "end": 93,
+        "confidence_entity": 0.57025146484375,
+        "value": "kiwes",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 138,
+        "end": 164,
+        "confidence_entity": 0.9329180717468262,
+        "value": "kiwe pa'ka meh puîn ûsthaw",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Naa Caucate kiwe pa'ka meh puîn ûsthaw, txãpaka  nasawe'sxa ptxunxi ûsthaw kwe'sx uma kiwe puiinxi ' meh thu'thesa yuçxa ûsa ekah we'sxyak",
+    "entities": [
+      {
+        "start": 12,
+        "end": 38,
+        "value": "kiwe pa'ka meh puîn ûsthaw",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      },
+      {
+        "start": 75,
+        "end": 98,
+        "value": "kwe'sx uma kiwe puiinxi",
+        "entity": "Recuperacion_Tierras_Resguardo"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 12,
+        "end": 38,
+        "confidence_entity": 0.884518027305603,
+        "value": "kiwe pa'ka meh puîn ûsthaw",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 68,
+        "end": 74,
+        "confidence_entity": 0.8983340263366699,
+        "value": "ûsthaw",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 75,
+        "end": 98,
+        "confidence_entity": 0.8243512511253357,
+        "value": "kwe'sx uma kiwe puiinxi",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Recuperacion_Tierras_Resguardo",
+        "start": 101,
+        "end": 104,
+        "confidence_entity": 0.8220902681350708,
+        "value": "meh",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "yeçka thê’sa dxi’j kikxnxitx  jiyun u’jnxi] txã’w jiyuçxa kwe’sxwa txanteywe'sxa dxi'ja' maaju'j txã dxi'te u'jwa ksxa'w we'sxyak neesnxi ' ,çxhaçxha' ûswaja's pu'çxii'kwe ptxunûstewa",
+    "entities": [
+      {
+        "start": 0,
+        "end": 28,
+        "value": "yeçka thê’sa dxi’j kikxnxitx",
+        "entity": "Memoria_Historica"
+      },
+      {
+        "start": 67,
+        "end": 80,
+        "value": "txanteywe'sxa",
+        "entity": "Memoria_Historica"
+      },
+      {
+        "start": 114,
+        "end": 137,
+        "value": "ksxa'w we'sxyak neesnxi",
+        "entity": "Espiritualidad_Nasa"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Memoria_Historica",
+        "start": 0,
+        "end": 28,
+        "confidence_entity": 0.9900767207145691,
+        "value": "yeçka thê’sa dxi’j kikxnxitx",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Memoria_Historica",
+        "start": 67,
+        "end": 84,
+        "confidence_entity": 0.5564011335372925,
+        "value": "txanteywe'sxa dxi",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Memoria_Historica",
+        "start": 101,
+        "end": 104,
+        "confidence_entity": 0.6264767050743103,
+        "value": "dxi",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Espiritualidad_Nasa",
+        "start": 114,
+        "end": 137,
+        "confidence_entity": 0.9819544553756714,
+        "value": "ksxa'w we'sxyak neesnxi",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "yeçka thê’sa dxi’j kikxnxitx atpuçxna  u’jwena’w ew fxi’zewaja’s pakwen maaju'j txã dxi'te u'jwa ksxa'w we'sxyak neesnxi ' çxhaçxha' ûswaja's pu'çxii'kwe ptxunûstewa",
+    "entities": [
+      {
+        "start": 0,
+        "end": 28,
+        "value": "yeçka thê’sa dxi’j kikxnxitx",
+        "entity": "Memoria_Historica"
+      },
+      {
+        "start": 97,
+        "end": 120,
+        "value": "ksxa'w we'sxyak neesnxi",
+        "entity": "Espiritualidad_Nasa"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Memoria_Historica",
+        "start": 0,
+        "end": 28,
+        "confidence_entity": 0.9887900352478027,
+        "value": "yeçka thê’sa dxi’j kikxnxitx",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "Memoria_Historica",
+        "start": 78,
+        "end": 79,
+        "confidence_entity": 0.9029051065444946,
+        "value": "j",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Espiritualidad_Nasa",
+        "start": 97,
+        "end": 120,
+        "confidence_entity": 0.9123522043228149,
+        "value": "ksxa'w we'sxyak neesnxi",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "kçxhaçxhan ûs yahkxçxa thwêjin u’jçxa kwe’sx nasa wala pkhakheçxa ûs yahkxnxisa ukawe’sxtxis u’jwena’w kihçxa dxi’j pakwena’w çxhãçxçxhãçxha ksxabuçxa puutxwe’wna ûsuna’w.",
+    "entities": [
+      {
+        "start": 45,
+        "end": 79,
+        "value": "nasa wala pkhakheçxa ûs yahkxnxisa",
+        "entity": "Cabildo_Abierto"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "Cabildo_Abierto",
+        "start": 11,
+        "end": 13,
+        "confidence_entity": 0.9248203635215759,
+        "value": "ûs",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "Cabildo_Abierto",
+        "start": 45,
+        "end": 79,
+        "confidence_entity": 0.8266041874885559,
+        "value": "nasa wala pkhakheçxa ûs yahkxnxisa",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]
