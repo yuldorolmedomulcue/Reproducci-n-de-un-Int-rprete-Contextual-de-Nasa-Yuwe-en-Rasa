@@ -28,6 +28,45 @@ Se conservaron intactas las 19 intenciones y acciones originales en Nasa Yuwe y 
 
 ---
 
+## Comparativa "Antes y Después" y Métricas de Rendimiento
+
+| Dimensión | Antes (Repositorio Base SciELO) | Después (Extensión Alto Nápoles) | Cambio |
+| :--- | :--- | :--- | :--- |
+| **Intenciones / Reglas** | 19 | **28** | +47.4% |
+| **Idioma de entrada** | Solo Nasa Yuwe | **Bilingüe (Nasa Yuwe + Español)** | Soporte español |
+| **Glosario cultural (`actions.py`)** | 0 términos dinámicos | **26 términos** (`ActionConsultarDiccionarioNasa`) | Nuevo |
+| **Exactitud de intenciones (`i_acc`)** | `1.00` (100%) | **`1.00` (100%)** | Conservada |
+| **Pérdida total (`t_loss`, 150 epochs)** | `3.99` | **`3.73`** | -6.5% |
+| **Tiempo de entrenamiento (CPU)** | 22 min 54 s (`9.16 s/it`) | **56 min 57 s** (`22.79 s/it`) | 3.108 ítems vocab. |
+| **Pregunta *"¿Qué es la felicidad?"*** | `nlu_fallback` (`0.58 < 0.60`) | **Alineada a *Wët Wët Fxi'zenxi*** | Resuelto |
+
+---
+
+## Diagrama de Arquitectura del Modelo
+
+```mermaid
+flowchart LR
+    U["Entrada Usuario (Español / Nasa Yuwe)"] --> T["WhitespaceTokenizer + Regex + LexicalSyntactic"]
+    T --> V["CountVectorsFeaturizer (char_wb 1-4 · 3.108 ítems)"]
+    V --> D["DIETClassifier (150 epochs · i_acc=1.00 · t_loss=3.73)"]
+    D --> F["FallbackClassifier (umbral 0.60)"]
+    F --> R["RulePolicy (28 reglas)"]
+    R --> A["domain.yml: Respuestas Plan de Vida y Cosmovisión"]
+    R --> B["Action Server :5055 (19 acciones base + Glosario 26 términos)"]
+```
+
+---
+
+## Panel Visual Interactivo (`presentacion_resultados.html`)
+
+El repositorio incluye el archivo **[`presentacion_resultados.html`](./presentacion_resultados.html)**, un apoyo visual autónomo (funciona offline abriéndolo en cualquier navegador) con:
+- **Gráficas de métricas de rendimiento:** barras comparativas de cobertura, costo computacional por época/tiempo total y distribución del corpus extendido.
+- **Diagrama de arquitectura del pipeline Rasa** en SVG.
+- **Tabla comparativa interactiva "Antes vs. Después"** y proyección metodológica hacia **LLM + RAG + Alineación Cultural (DPO/LoRA)**.
+- **Simulador de demostración en vivo** que contrasta las respuestas del modelo original frente al modelo reentrenado ante preguntas clave (*felicidad*, *Tulpa/cosmovisión*, *historia de Alto Nápoles*, *The Wala* y frases en Nasa Yuwe).
+
+---
+
 ## Cómo ejecutar el proyecto localmente
 
 Requisitos: Python 3.10 y Rasa 3.1 instalados en un entorno virtual `.venv`.

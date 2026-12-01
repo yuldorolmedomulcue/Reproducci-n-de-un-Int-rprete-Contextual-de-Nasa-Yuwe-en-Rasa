@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reporte Visual — Intérprete Contextual Nasa Yuwe en Rasa (Antes y Después)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f7;
+      --text: #182230;
+      --muted: #4b5a6e;
+      --border: #d9e1ec;
+      --primary: #14532d;       /* Verde bosque / territorio */
+      --primary-light: #e6f4ea;
+      --accent: #b45309;        /* Terracota / tulpa */
+      --accent-light: #fef3c7;
+      --indigo: #1d4ed8;        /* Modelo base / referencia */
+      --indigo-light: #e0ecff;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Top navigation */
+    header.hero {
+      background: linear-gradient(135deg, #0f3d23 0%, #14532d 55%, #1e3a5f 100%);
+      color: #ffffff;
+      padding: 2.25rem 1.5rem 2rem;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      letter-spacing: 0.02em;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      line-height: 1.2;
+    }
+
+    header.hero p.subtitle {
+      margin: 0;
+      max-width: 820px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+    }
+
+    nav.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav.top-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0.65rem 0;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+    }
+
+    nav.top-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav.top-nav a:hover,
+    nav.top-nav a:focus-visible {
+      background: var(--primary-light);
+      color: var(--primary);
+      outline: none;
+    }
+
+    main {
+      padding: 1.75rem 0 3.5rem;
+    }
+
+    section {
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .section-desc {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .kpi-delta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .kpi-delta.warn {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .kpi-sub {
+      margin-top: 0.35rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Cards & Charts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.06rem;
+    }
+
+    .card .card-note {
+      margin: 0 0 1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    svg.chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Responsive Table (Modern Web Guidance) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      container-type: inline-size;
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.92rem;
+    }
+
+    table.compare-table caption {
+      text-align: left;
+      padding: 0.95rem 1.15rem;
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    table.compare-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    table.compare-table thead th {
+      background: #eef2f6;
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    table.compare-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      text-align: left;
+      font-weight: 700;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.compare-table tbody td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    table.compare-table tbody tr:last-child th,
+    table.compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+    .pill.before { background: var(--indigo-light); color: var(--indigo); }
+    .pill.after { background: var(--primary-light); color: var(--primary); }
+    .pill.fail { background: var(--danger-light); color: var(--danger); }
+
+    @container (width < 640px) {
+      table.compare-table,
+      table.compare-table thead,
+      table.compare-table tbody,
+      table.compare-table tr,
+      table.compare-table th,
+      table.compare-table td {
+        display: block;
+      }
+      table.compare-table thead {
+        display: none;
+      }
+      table.compare-table tbody tr {
+        margin: 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      table.compare-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-alt);
+      }
+      table.compare-table {
+        --label-2: "Antes (Repo Base)";
+        --label-3: "Después (Alto Nápoles)";
+        --label-4: "Impacto";
+      }
+      table.compare-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--indigo); }
+      table.compare-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--primary); }
+      table.compare-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--muted); }
+    }
+
+    /* Interactive Demo Simulator */
+    .demo-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .prompt-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .prompt-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .prompt-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+
+    .terminal-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      border-top: 4px solid var(--indigo);
+    }
+
+    .terminal-box.after-box {
+      border-top-color: #16a34a;
+    }
+
+    .term-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #334155;
+      font-family: system-ui, sans-serif;
+    }
+
+    .term-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .term-input { color: #38bdf8; font-weight: 700; }
+    .term-meta { color: #94a3b8; font-size: 0.8rem; margin: 0.45rem 0; }
+    .term-warn { color: #f87171; }
+    .term-ok { color: #4ade80; }
+    .term-resp {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid #4ade80;
+      padding: 0.7rem 0.85rem;
+      border-radius: 6px;
+      margin-top: 0.6rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+      color: #f8fafc;
+    }
+    .term-resp.err {
+      border-left-color: #f87171;
+      color: #fecaca;
+    }
+
+    /* Accessible Tabs (Modern Web Guidance) */
+    .tabs-bar {
+      display: flex;
+      gap: 0.35rem;
+      border-bottom: 2px solid var(--border);
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .tabs-bar [role="tab"] {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+    }
+
+    .tabs-bar [role="tab"][aria-selected="true"] {
+      color: var(--primary);
+    }
+
+    .tabs-bar [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -2px 0;
+      border-block-end: 3px solid var(--primary);
+    }
+
+    .tab-panel-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    footer a { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Fundamentos de Computación Inteligente - 01 (Maestría)</span>
+        <span class="badge">Rasa 3.1 · DIETClassifier</span>
+        <span class="badge">Cabildo Indígena Nasa Ukawe'sx Tha' — Alto Nápoles</span>
+      </div>
+      <h1>Reproducción y Extensión de un Intérprete Contextual de Nasa Yuwe en Rasa</h1>
+      <p class="subtitle">
+        Panel visual de métricas de rendimiento, arquitectura del pipeline NLU, comparativa experimental <strong>Antes vs. Después</strong> y demostración interactiva de alineación cultural.
+      </p>
+    </div>
+  </header>
+
+  <nav class="top-nav" aria-label="Secciones de la presentación">
+    <div class="container">
+      <ul>
+        <li><a href="#resumen">1. Resumen KPI</a></li>
+        <li><a href="#metricas">2. Gráficas de Rendimiento</a></li>
+        <li><a href="#arquitectura">3. Arquitectura del Modelo</a></li>
+        <li><a href="#comparativa">4. Tabla Antes y Después</a></li>
+        <li><a href="#demo">5. Demo Interactiva</a></li>
+        <li><a href="#llm">6. Proyección Maestría (LLM)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 1. KPI SUMMARY -->
+    <section id="resumen">
+      <h2 class="section-title">1. Indicadores Clave del Experimento (Antes vs. Después)</h2>
+      <p class="section-desc">
+        Comparación directa entre la reproducción fiel del repositorio original (<em>Embus-Quina &amp; Elago-Quitumbo, 2026</em>) y el modelo reentrenado con el corpus del Cabildo Alto Nápoles.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Intenciones y Reglas</div>
+          <div class="kpi-value">19 → 28 <span class="kpi-delta">+47.4%</span></div>
+          <div class="kpi-sub">Se anexaron 7 temas en español/bilingües y 3 bloques nuevos en Nasa Yuwe.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Exactitud Intenciones (i_acc)</div>
+          <div class="kpi-value">1.00 <span class="kpi-delta">100%</span></div>
+          <div class="kpi-sub">Convergencia perfecta a 150 épocas en ambos entrenamientos.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pérdida Total (t_loss)</div>
+          <div class="kpi-value">3.99 → 3.73 <span class="kpi-delta">-6.5%</span></div>
+          <div class="kpi-sub">Menor pérdida final en DIETClassifier pese al incremento de clases.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tiempo de Entrenamiento</div>
+          <div class="kpi-value">22.9m → 57.0m <span class="kpi-delta warn">2.49×</span></div>
+          <div class="kpi-sub">9.16 s/it → 22.79 s/it en CPU local (3.108 tokens/n-gramas).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Glosario Cultural Dinámico</div>
+          <div class="kpi-value">0 → 26 <span class="kpi-delta">Nuevo</span></div>
+          <div class="kpi-sub">Acción <code>ActionConsultarDiccionarioNasa</code> con prioridad de términos compuestos.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PERFORMANCE CHARTS -->
+    <section id="metricas">
+      <h2 class="section-title">2. Gráficas de Métricas de Rendimiento y Tiempos por Época</h2>
+      <p class="section-desc">
+        Visualización cuantitativa obtenida directamente de los registros reales de entrenamiento en <code>rasa train</code> (150 épocas).
+      </p>
+
+      <div class="grid-2">
+        <!-- Chart 1: Grouped Bar Chart -->
+        <div class="card">
+          <h3>Cobertura del Corpus y Componentes (Antes vs. Después)</h3>
+          <p class="card-note">Crecimiento estructural sin eliminar ni dañar las 19 intenciones originales.</p>
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:#3b82f6"></span> Antes (Repo Base)</span>
+            <span class="legend-item"><span class="dot" style="background:#15803d"></span> Después (Alto Nápoles)</span>
+          </div>
+          <svg class="chart" viewBox="0 0 500 260" role="img" aria-label="Gráfica de barras comparando intenciones, reglas, acciones y términos del glosario antes y después">
+            <!-- Grid lines -->
+            <line x1="50" y1="210" x2="480" y2="210" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="50" y1="160" x2="480" y2="160" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="50" y1="110" x2="480" y2="110" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="50" y1="60" x2="480" y2="60" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="50" y1="20" x2="480" y2="20" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <!-- Y axis labels (max 30 -> 190px height => ~6.33px/unit) -->
+            <text x="42" y="214" text-anchor="end" font-size="11" fill="#64748b">0</text>
+            <text x="42" y="164" text-anchor="end" font-size="11" fill="#64748b">8</text>
+            <text x="42" y="114" text-anchor="end" font-size="11" fill="#64748b">16</text>
+            <text x="42" y="64" text-anchor="end" font-size="11" fill="#64748b">24</text>
+            <text x="42" y="24" text-anchor="end" font-size="11" fill="#64748b">30</text>
+
+            <!-- Group 1: Intenciones (19 vs 28) -->
+            <rect x="75" y="90" width="32" height="120" rx="4" fill="#3b82f6"/>
+            <text x="91" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">19</text>
+            <rect x="113" y="33" width="32" height="177" rx="4" fill="#15803d"/>
+            <text x="129" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">28</text>
+            <text x="110" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Intenciones</text>
+
+            <!-- Group 2: Reglas (19 vs 28) -->
+            <rect x="180" y="90" width="32" height="120" rx="4" fill="#3b82f6"/>
+            <text x="196" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">19</text>
+            <rect x="218" y="33" width="32" height="177" rx="4" fill="#15803d"/>
+            <text x="234" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">28</text>
+            <text x="215" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Reglas</text>
+
+            <!-- Group 3: Acciones Custom (19 vs 20) -->
+            <rect x="285" y="90" width="32" height="120" rx="4" fill="#3b82f6"/>
+            <text x="301" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">19</text>
+            <rect x="323" y="83" width="32" height="127" rx="4" fill="#15803d"/>
+            <text x="339" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">20</text>
+            <text x="320" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Acciones .py</text>
+
+            <!-- Group 4: Glosario Nasa (0 vs 26) -->
+            <rect x="390" y="206" width="32" height="4" rx="2" fill="#3b82f6"/>
+            <text x="406" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">0</text>
+            <rect x="428" y="45" width="32" height="165" rx="4" fill="#15803d"/>
+            <text x="444" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">26</text>
+            <text x="425" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Glosario Nasa</text>
+          </svg>
+        </div>
+
+        <!-- Chart 2: Training Time & Epoch Cost -->
+        <div class="card">
+          <h3>Costo Computacional por Época y Pérdida Final (DIETClassifier)</h3>
+          <p class="card-note">Impacto de añadir corpus bilingüe (3.108 ítems de vocabulario) entrenando en CPU (150 épocas).</p>
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:#3b82f6"></span> Modelo Base (22m 54s)</span>
+            <span class="legend-item"><span class="dot" style="background:#d97706"></span> Modelo Extendido (56m 57s)</span>
+          </div>
+          <svg class="chart" viewBox="0 0 500 260" role="img" aria-label="Comparación de tiempo total de entrenamiento, segundos por época y pérdida final">
+            <!-- Horizontal bars for clarity -->
+            <!-- Metric 1: Total Time (min) -->
+            <text x="10" y="32" font-size="12" font-weight="700" fill="#1e293b">Tiempo total (minutos — 150 epochs)</text>
+            <rect x="10" y="42" width="155" height="22" rx="5" fill="#3b82f6"/>
+            <text x="172" y="57" font-size="11" font-weight="700" fill="#1d4ed8">22.9 min (Antes)</text>
+            <rect x="10" y="69" width="385" height="22" rx="5" fill="#d97706"/>
+            <text x="402" y="84" font-size="11" font-weight="700" fill="#b45309">57.0 min</text>
+
+            <!-- Metric 2: Seconds per epoch -->
+            <text x="10" y="122" font-size="12" font-weight="700" fill="#1e293b">Velocidad por época (segundos / iteración)</text>
+            <rect x="10" y="132" width="145" height="22" rx="5" fill="#3b82f6"/>
+            <text x="162" y="147" font-size="11" font-weight="700" fill="#1d4ed8">9.16 s/it (Antes)</text>
+            <rect x="10" y="159" width="360" height="22" rx="5" fill="#d97706"/>
+            <text x="377" y="174" font-size="11" font-weight="700" fill="#b45309">22.79 s/it</text>
+
+            <!-- Metric 3: Final Loss -->
+            <text x="10" y="210" font-size="12" font-weight="700" fill="#1e293b">Pérdida total final (t_loss — menor es mejor)</text>
+            <rect x="10" y="220" width="240" height="16" rx="4" fill="#3b82f6"/>
+            <text x="258" y="232" font-size="11" font-weight="700" fill="#1d4ed8">3.99 (Antes)</text>
+            <rect x="10" y="240" width="224" height="16" rx="4" fill="#15803d"/>
+            <text x="242" y="252" font-size="11" font-weight="700" fill="#14532d">3.73 (Después · -6.5%)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Chart 3: Composition of Extended Corpus -->
+      <div class="card" style="margin-top: 1.25rem;">
+        <h3>Composición del Corpus Final (28 Intenciones Activas)</h3>
+        <p class="card-note">Distribución entre la línea base original en Nasa Yuwe y los aportes nuevos del Cabildo Alto Nápoles.</p>
+        <svg class="chart" viewBox="0 0 760 95" role="img" aria-label="Barra apilada mostrando 19 intenciones originales en Nasa Yuwe, 2 nuevos bloques en Nasa Yuwe y 7 nuevas intenciones en español y bilingüe">
+          <!-- Stacked horizontal bar (total 28 -> 700px => 25px per intent) -->
+          <rect x="30" y="15" width="475" height="36" rx="6" fill="#2563eb"/>
+          <text x="267" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">19 Originales en Nasa Yuwe (67.9%)</text>
+
+          <rect x="508" y="15" width="50" height="36" rx="4" fill="#d97706"/>
+          <text x="533" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+
+          <rect x="561" y="15" width="175" height="36" rx="6" fill="#15803d"/>
+          <text x="648" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">7 Nuevas Español/Bilingüe (25%)</text>
+
+          <!-- Legend below -->
+          <rect x="30" y="68" width="12" height="12" rx="2" fill="#2563eb"/>
+          <text x="48" y="78" font-size="11" fill="#334155">Base artículo SciELO (frase_1_2_3 … frase_20_21)</text>
+
+          <rect x="330" y="68" width="12" height="12" rx="2" fill="#d97706"/>
+          <text x="348" y="78" font-size="11" fill="#334155">Nuevas Nasa Yuwe (frase_7_10, frase_8_12)</text>
+
+          <rect x="575" y="68" width="12" height="12" rx="2" fill="#15803d"/>
+          <text x="593" y="78" font-size="11" fill="#334155">Plan de Vida, Felicidad y Glosario</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. ARCHITECTURE DIAGRAM -->
+    <section id="arquitectura">
+      <h2 class="section-title">3. Diagrama de Arquitectura del Modelo y Pipeline Rasa</h2>
+      <p class="section-desc">
+        Flujo completo de procesamiento desde la entrada del usuario (en Español o Nasa Yuwe) hasta la generación de respuesta culturalmente alineada.
+      </p>
+      <div class="card">
+        <svg class="chart" viewBox="0 0 960 320" role="img" aria-label="Diagrama de arquitectura del pipeline de Rasa NLU y servidor de acciones">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <!-- Row 1: NLU Pipeline -->
+          <rect x="15" y="25" width="140" height="72" rx="10" fill="#e0ecff" stroke="#2563eb" stroke-width="2"/>
+          <text x="85" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Entrada Usuario</text>
+          <text x="85" y="70" text-anchor="middle" font-size="10.5" fill="#1e40af">Español / Nasa Yuwe</text>
+          <text x="85" y="84" text-anchor="middle" font-size="9.5" fill="#475569">(rasa shell / API)</text>
+
+          <line x1="155" y1="61" x2="188" y2="61" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="190" y="25" width="165" height="72" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+          <text x="272" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Tokenización &amp; Featurizers</text>
+          <text x="272" y="65" text-anchor="middle" font-size="10" fill="#475569">WhitespaceTokenizer + Regex</text>
+          <text x="272" y="80" text-anchor="middle" font-size="10" fill="#15803d" font-weight="600">CountVectors (char_wb 1–4)</text>
+
+          <line x1="355" y1="61" x2="388" y2="61" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="390" y="20" width="185" height="82" rx="10" fill="#e6f4ea" stroke="#15803d" stroke-width="2.2"/>
+          <text x="482" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14532d">DIETClassifier</text>
+          <text x="482" y="63" text-anchor="middle" font-size="10" fill="#166534">Red Neuronal (150 epochs)</text>
+          <text x="482" y="78" text-anchor="middle" font-size="10" fill="#166534">Intenciones + Entidades</text>
+          <text x="482" y="93" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">i_acc = 1.00 · t_loss = 3.73</text>
+
+          <line x1="575" y1="61" x2="608" y2="61" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="610" y="25" width="150" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="685" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">FallbackClassifier</text>
+          <text x="685" y="67" text-anchor="middle" font-size="10" fill="#b45309">Umbral confianza ≥ 0.60</text>
+          <text x="685" y="82" text-anchor="middle" font-size="9.5" fill="#78350f">Filtra incertidumbre</text>
+
+          <line x1="760" y1="61" x2="793" y2="61" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="795" y="25" width="150" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+          <text x="870" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">RulePolicy</text>
+          <text x="870" y="67" text-anchor="middle" font-size="10" fill="#5b21b6">28 reglas activas</text>
+          <text x="870" y="82" text-anchor="middle" font-size="9.5" fill="#6d28d9">data/rules.yml</text>
+
+          <!-- Vertical connectors to outputs -->
+          <path d="M 870 97 L 870 140 L 260 140 L 260 178" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M 870 140 L 690 140 L 690 178" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Output Branch A: Domain Utterances -->
+          <rect x="65" y="180" width="390" height="115" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="260" y="205" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14532d">Rama A: Respuestas Plan de Vida (domain.yml)</text>
+          <text x="260" y="226" text-anchor="middle" font-size="10.5" fill="#1e293b">utter_felicidad_buen_vivir · utter_cosmovision_espiritualidad</text>
+          <text x="260" y="244" text-anchor="middle" font-size="10.5" fill="#1e293b">utter_historia_cabildo · utter_territorio_derechos</text>
+          <text x="260" y="262" text-anchor="middle" font-size="10.5" fill="#1e293b">utter_autoridades_gobierno_propio · utter_buen_vivir_educacion_salud</text>
+          <text x="260" y="282" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">NUEVO — Alineación cultural Cabildo Alto Nápoles</text>
+
+          <!-- Output Branch B: Action Server -->
+          <rect x="505" y="180" width="390" height="115" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="700" y="205" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">Rama B: Action Server (Puerto 5055 · actions.py)</text>
+          <text x="700" y="226" text-anchor="middle" font-size="10.5" fill="#1e293b">19 acciones originales de interpretación Nasa Yuwe → Español</text>
+          <text x="700" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">+ NUEVA: ActionConsultarDiccionarioNasa (26 términos)</text>
+          <text x="700" y="265" text-anchor="middle" font-size="10" fill="#475569">Prioriza términos compuestos (ej. the'sa ne'jwe'sx) mediante</text>
+          <text x="700" y="281" text-anchor="middle" font-size="10" fill="#475569">ordenamiento descendente por longitud de clave.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. BEFORE & AFTER TABLE -->
+    <section id="comparativa">
+      <h2 class="section-title">4. Comparativa Estructurada: Antes vs. Después</h2>
+      <p class="section-desc">
+        Evidencia verificable de la reproducción del artículo y de las mejoras técnicas y culturales incorporadas.
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+        <table class="compare-table">
+          <caption id="compare-caption">Matriz comparativa entre el repositorio original y la extensión Alto Nápoles</caption>
+          <thead>
+            <tr>
+              <th>Dimensión</th>
+              <th>Antes (Repositorio Base SciELO)</th>
+              <th>Después (Extensión Alto Nápoles)</th>
+              <th>Impacto / Hallazgo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Idioma de entrada</th>
+              <td><span class="pill before">Solo Nasa Yuwe</span> (19 intenciones).</td>
+              <td><span class="pill after">Bilingüe</span> (Nasa Yuwe + Español).</td>
+              <td>Permite preguntas directas en español sin caer en <code>nlu_fallback</code>.</td>
+            </tr>
+            <tr>
+              <th>Fuentes de conocimiento</th>
+              <td>Expresiones del Resguardo San Lorenzo de Caldono.</td>
+              <td>Base original + <em>Plan de Vida</em> y <em>Reseña Histórica</em> de Alto Nápoles.</td>
+              <td>Extensión aditiva sin pérdida de funcionalidad previa.</td>
+            </tr>
+            <tr>
+              <th>Alineación cultural (Felicidad / Cosmovisión)</th>
+              <td><span class="pill fail">No soportado</span> (confianza 0.58 &lt; 0.60).</td>
+              <td><span class="pill after">Soportado</span> (<em>Wët Wët Fxi'zenxi</em>, Tulpa, Saakhelu, Cxapuc).</td>
+              <td>Responde desde la armonía colectiva y no desde visión occidental.</td>
+            </tr>
+            <tr>
+              <th>Glosario interactivo</th>
+              <td>Diccionarios internos fijos por frase.</td>
+              <td>Acción <code>ActionConsultarDiccionarioNasa</code> (26 términos).</td>
+              <td>Consulta directa de autoridades, rituales y elementos culturales.</td>
+            </tr>
+            <tr>
+              <th>Validación de datos</th>
+              <td>Entidad <code>Culturaia</code> con 1 ejemplo; anotación desalineada en <code>frase_4_5</code>.</td>
+              <td>Depuración de entidades duplicadas en <code>domain.yml</code> y conflicto en <code>rules.yml</code>.</td>
+              <td><code>rasa data validate</code> limpio: 0 conflictos de historias/reglas.</td>
+            </tr>
+            <tr>
+              <th>Métricas DIETClassifier (150 epochs)</th>
+              <td><code>i_acc = 1.00</code>, <code>e_f1 = 0.97</code>, <code>t_loss = 3.99</code>, <strong>22m 54s</strong>.</td>
+              <td><code>i_acc = 1.00</code>, <code>t_loss = 3.73</code>, 3.108 ítems, <strong>56m 57s</strong>.</td>
+              <td>Mejor convergencia (-6.5% pérdida) a mayor costo de CPU (+149% tiempo).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE BEFORE/AFTER SIMULATOR -->
+    <section id="demo">
+      <h2 class="section-title">5. Demostración Interactiva: Antes vs. Después</h2>
+      <p class="section-desc">
+        Haz clic en cualquiera de las preguntas solicitadas por el docente para comparar en vivo la respuesta del <strong>Modelo Base</strong> frente al <strong>Modelo Extendido (Alto Nápoles)</strong>.
+      </p>
+
+      <div class="demo-prompts" role="group" aria-label="Preguntas de demostración">
+        <button type="button" class="prompt-btn" data-key="felicidad" aria-pressed="true">¿Qué es para usted la felicidad?</button>
+        <button type="button" class="prompt-btn" data-key="cosmovision" aria-pressed="false">¿Qué significa la Tulpa / Cosmovisión?</button>
+        <button type="button" class="prompt-btn" data-key="historia" aria-pressed="false">Historia de Alto Nápoles</button>
+        <button type="button" class="prompt-btn" data-key="glosario" aria-pressed="false">¿Qué significa The Wala?</button>
+        <button type="button" class="prompt-btn" data-key="original" aria-pressed="false">Frase original en Nasa Yuwe</button>
+      </div>
+
+      <div class="sim-grid">
+        <div class="terminal-box" aria-live="polite">
+          <div class="term-header">
+            <span class="term-title">ANTES — Modelo Base (20261129-131549)</span>
+            <span class="pill before" id="before-badge">Fallback</span>
+          </div>
+          <div><span class="term-input">Your input -&gt;</span> <span id="before-input"></span></div>
+          <div class="term-meta" id="before-meta"></div>
+          <div class="term-resp err" id="before-resp"></div>
+        </div>
+
+        <div class="terminal-box after-box" aria-live="polite">
+          <div class="term-header">
+            <span class="term-title">DESPUÉS — Modelo Alto Nápoles (20261129-184640)</span>
+            <span class="pill after" id="after-badge">Alineado</span>
+          </div>
+          <div><span class="term-input">Your input -&gt;</span> <span id="after-input"></span></div>
+          <div class="term-meta" id="after-meta"></div>
+          <div class="term-resp" id="after-resp"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROJECTION TO MASTER'S LLM -->
+    <section id="llm">
+      <h2 class="section-title">6. Análisis Crítico y Salto Metodológico hacia Maestría (LLM)</h2>
+      <p class="section-desc">
+        Por qué esta reproducción en Rasa constituye la línea base ideal y cómo se supera mediante arquitecturas generativas con alineación cultural.
+      </p>
+
+      <div class="tabs">
+        <div class="tabs-bar" role="tablist" aria-label="Comparativa metodológica Rasa vs LLM">
+          <button type="button" role="tab" id="tab-rasa" aria-selected="true">Limitaciones de Rasa (Baseline)</button>
+          <button type="button" role="tab" id="tab-rag" aria-selected="false">Propuesta LLM + RAG (PDFs)</button>
+          <button type="button" role="tab" id="tab-align" aria-selected="false">Alineación Cultural (DPO / LoRA)</button>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-rasa" tabindex="0">
+          <div class="tab-panel-inner">
+            <h3 style="margin-top:0">Línea Base Experimental (Rasa NLU)</h3>
+            <ul>
+              <li><strong>No ingesta PDFs directamente:</strong> cada capítulo del <em>Plan de Vida</em> o <em>Reglamento Interno</em> debe fragmentarse y etiquetarse manualmente en <code>nlu.yml</code>, <code>rules.yml</code> y <code>domain.yml</code>.</li>
+              <li><strong>Respuestas estáticas:</strong> el bot devuelve plantillas fijas y no razona ni sintetiza información entre varios documentos.</li>
+              <li><strong>Sensibilidad léxica:</strong> preguntas abiertas fuera de los ejemplos entrenados caen en <code>FallbackClassifier</code> (&lt; 0.60).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-rag" hidden="until-found">
+          <div class="tab-panel-inner">
+            <h3 style="margin-top:0">Fase 2 (Tesis): LLM + Generación Aumentada por Recuperación (RAG)</h3>
+            <ul>
+              <li><strong>Ingesta directa de PDFs:</strong> indexación vectorial del <em>Reglamento Interno Alto Nápoles</em>, <em>Plan de Vida del Cabildo</em> y <em>Reseña Histórica en Nasa Yuwe</em>.</li>
+              <li><strong>Respuestas fundamentadas:</strong> ante preguntas abiertas (<em>"¿Qué es la felicidad?"</em>, <em>"¿Cómo aplica la justicia propia?"</em>), recupera los pasajes exactos del cabildo antes de generar la respuesta.</li>
+              <li><strong>Reducción de alucinaciones:</strong> se restringe al modelo a responder únicamente desde el marco documental comunitario.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-align" hidden="until-found">
+          <div class="tab-panel-inner">
+            <h3 style="margin-top:0">Alineación Cultural Profunda (Nivel Maestría)</h3>
+            <ul>
+              <li><strong>System Prompt axiológico:</strong> define explícitamente la cosmovisión Nasa, el respeto a la terminología en Nasa Yuwe y el rechazo a sesgos individualistas occidentales.</li>
+              <li><strong>Dataset de preferencias comunitarias:</strong> pares de respuestas (genérica occidental vs. respuesta avalada por mayores/sabedores del Cabildo Alto Nápoles).</li>
+              <li><strong>Fine-tuning / DPO (Direct Preference Optimization):</strong> ajuste ligero con LoRA y evaluación cuantitativa/cualitativa comparada contra esta línea base en Rasa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Referencia base: Embus-Quina &amp; Elago-Quitumbo (2026), <em>Entramado</em> 22(1), e06 ·
+      <a href="http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S1900-38032026000100006" target="_blank" rel="noopener">Artículo SciELO</a> ·
+      <a href="https://github.com/yuldorolmedomulcue/Reproducci-n-de-un-Int-rprete-Contextual-de-Nasa-Yuwe-en-Rasa" target="_blank" rel="noopener">Repositorio GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Interactive Before vs After Demo Simulator
+    const demos = {
+      felicidad: {
+        input: "¿Qué es para usted la felicidad?",
+        beforeBadge: "nlu_fallback (0.58)",
+        beforeMeta: "Intent predicho: frase_20_21 (confianza 0.58 < umbral 0.60) → action_default_fallback",
+        beforeResp: "Sin respuesta. El modelo base solo fue entrenado en Nasa Yuwe y no reconoce preguntas en español sobre felicidad.",
+        beforeIsErr: true,
+        afterBadge: "preguntar_felicidad_buen_vivir",
+        afterMeta: "Intent: preguntar_felicidad_buen_vivir · Acción: utter_felicidad_buen_vivir",
+        afterResp: "Desde la cosmovisión Nasa (Wët Wët Fxi'zenxi — Buen Vivir), la felicidad no es acumulación individual, sino vivir en armonía y equilibrio con la Madre Tierra (Uma Kiwe), la familia, la comunidad y los espíritus mayores, manteniendo viva la lengua Nasa Yuwe y el territorio."
+      },
+      cosmovision: {
+        input: "¿Qué significa la Tulpa para el pueblo Nasa?",
+        beforeBadge: "nlu_fallback",
+        beforeMeta: "Intent no reconocido en español → action_default_fallback",
+        beforeResp: "Sin respuesta. El corpus original no contenía intenciones en español sobre la Tulpa ni la cosmovisión de Alto Nápoles.",
+        beforeIsErr: true,
+        afterBadge: "preguntar_cosmovision_espiritualidad",
+        afterMeta: "Intent: preguntar_cosmovision_espiritualidad · Acción: utter_cosmovision_espiritualidad",
+        afterResp: "La Tulpa (fogón tradicional de tres piedras) es el centro espiritual y pedagógico de la familia Nasa: espacio de palabra dulce, consejo de los mayores, ritualidad (Saakhelu, Cxapuc) y transmisión oral de la cosmovisión guiada por el The Wala."
+      },
+      historia: {
+        input: "Cuéntame la historia del asentamiento en Alto Nápoles",
+        beforeBadge: "nlu_fallback",
+        beforeMeta: "Intent no reconocido en español → action_default_fallback",
+        beforeResp: "Sin respuesta. El modelo original correspondía únicamente al Resguardo de San Lorenzo de Caldono.",
+        beforeIsErr: true,
+        afterBadge: "preguntar_historia_cabildo",
+        afterMeta: "Intent: preguntar_historia_cabildo · Acción: utter_historia_cabildo",
+        afterResp: "El Cabildo Indígena Nasa Ukawe'sx Tha' se fundó con familias desplazadas del Cauca. El 25 de septiembre de 2009 se realizó la recuperación pacífica en el cerro de Alto Nápoles (La Buitrera, Comuna 18 de Cali), y el 15 de mayo de 2010 se constituyó formalmente el Cabildo en Asamblea General."
+      },
+      glosario: {
+        input: "¿Qué significa la palabra The Wala?",
+        beforeBadge: "nlu_fallback",
+        beforeMeta: "No existía acción de glosario en actions.py",
+        beforeResp: "Sin respuesta. El repositorio base no contaba con consulta léxica interactiva.",
+        beforeIsErr: true,
+        afterBadge: "action_consultar_diccionario_nasa",
+        afterMeta: "Intent: consultar_termino_nasayuwe · Acción Python (:5055): ActionConsultarDiccionarioNasa",
+        afterResp: "Término en Nasa Yuwe — The wala: Médico espiritual ancestral, sabedor tradicional y armonizador de la comunidad."
+      },
+      original: {
+        input: "kwe'sx uma kiwe îtxi wãt fxies fxi'zen ûsthaw",
+        beforeBadge: "frase_1_2_3 (OK)",
+        beforeMeta: "Intent: frase_1_2_3 · Entidad: Territorio_Madre_Tierra · Acción: action_frase_1_2_3",
+        beforeResp: "Interpretación contextual en español sobre la Madre Tierra (kwe'sx uma kiwe îtxi) como fundamento de vida y valores espirituales.",
+        beforeIsErr: false,
+        afterBadge: "frase_1_2_3 (Conservado)",
+        afterMeta: "Intent: frase_1_2_3 · Entidad: Territorio_Madre_Tierra · Acción: action_frase_1_2_3",
+        afterResp: "Conservado intacto: el modelo extendido mantiene el 100% de las 19 intenciones y acciones originales del artículo de SciELO sin degradación."
+      }
+    };
+
+    const buttons = document.querySelectorAll('.prompt-btn');
+    function renderDemo(key) {
+      const d = demos[key];
+      document.getElementById('before-input').textContent = d.input;
+      document.getElementById('before-badge').textContent = d.beforeBadge;
+      document.getElementById('before-meta').textContent = d.beforeMeta;
+      const bResp = document.getElementById('before-resp');
+      bResp.textContent = d.beforeResp;
+      bResp.classList.toggle('err', d.beforeIsErr);
+
+      document.getElementById('after-input').textContent = d.input;
+      document.getElementById('after-badge').textContent = d.afterBadge;
+      document.getElementById('after-meta').textContent = d.afterMeta;
+      document.getElementById('after-resp').textContent = d.afterResp;
+
+      buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.key === key)));
+    }
+    buttons.forEach(btn => btn.addEventListener('click', () => renderDemo(btn.dataset.key)));
+    renderDemo('felicidad');
+
+    // 2. Accessible Tabs (with keyboard arrows + hidden="until-found" beforematch support)
+    const tablist = document.querySelector('[role="tablist"]');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(t => document.querySelector(`[role="tabpanel"][aria-labelledby="${t.id}"]`));
+
+    function selectTab(index, focus = false) {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active) {
+          panels[i].removeAttribute('hidden');
+          panels[i].setAttribute('tabindex', '0');
+          if (focus) tab.focus();
+        } else {
+          panels[i].setAttribute('hidden', 'until-found');
+          panels[i].removeAttribute('tabindex');
+        }
+      });
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.tabIndex = i === 0 ? 0 : -1;
+      tab.addEventListener('click', () => selectTab(i));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); selectTab((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab((i - 1 + tabs.length) % tabs.length, true); }
+        if (e.key === 'Home') { e.preventDefault(); selectTab(0, true); }
+        if (e.key === 'End') { e.preventDefault(); selectTab(tabs.length - 1, true); }
+      });
+    });
+
+    panels.forEach((panel, i) => {
+      panel.addEventListener('beforematch', () => selectTab(i));
+    });
+  </script>
+</body>
+</html>
